@@ -1,20 +1,32 @@
 # Settings
 
-> Application preferences and dismissed-warnings management.
+> Application preferences. 5 tabs — Defaults, Workspace, Autosave, Notifications, Appearance.
 
 🏗️ Work in progress.
 
 ## Opening Settings
 
-## General
+> Settings → Preferences... · `Ctrl+,`
+
+## Defaults
+
+> New Project default save location, default width / height.
+
+## Workspace
+
+> Builder grid style, hex color picker swatch, spacing px (global override across documents).
+
+## Autosave
+
+> Interval (minutes), enable/disable, autosave file location.
+
+## Notifications
+
+> Reset dismissed warnings on OK.
 
 ## Appearance
 
-## Autosave Interval
-
-## Reset Dismissed Warnings
-
-## File Locations
+> Theme dropdown (Light / Dark / System) — *coming soon*.
 
 ---
 **See also**

@@ -12,7 +12,19 @@
 
 ## Switching Between Forms
 
-## Form Properties (title, size, modal)
+## Form Properties (title, size, resizable, frameless)
+
+### Window Title
+
+### Width / Height
+
+### Resizable
+
+### Frameless
+
+### Appearance & Theme
+
+## Per-Document Name Counter
 
 ## Exporting Multiple Forms
 

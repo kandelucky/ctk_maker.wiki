@@ -6,11 +6,15 @@
 
 ## The Panel
 
+## Embeddable Tab vs Floating Window
+
+## ◉ Current State Marker
+
 ## Undo / Redo
 
-## Time-Travel (jump to any state)
+## Click-to-Jump (Time-Travel)
 
-## Action Coalescing
+## Action Coalescing (rapid edits merged)
 
 ## Clearing History
 

@@ -18,7 +18,9 @@
 
 ## Live Preview (multi-size)
 
-## Removing a Font
+## Cascade Conflict Warning
+
+## Removing a Font (right-click row)
 
 ## Export Behavior (tkextrafont auto-registration)
 

@@ -16,6 +16,12 @@
 
 ## Selection Sync with Canvas
 
+## Visibility & Lock Toggles
+
+## Filter by Widget Type
+
+## Multi-Select & Drag
+
 ## Context Menu
 
 ---

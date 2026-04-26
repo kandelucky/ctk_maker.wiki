@@ -20,6 +20,12 @@
 
 ## Multi-Select Behavior
 
+## Drag-Scrub for Numeric Properties
+
+## Right-Click Inline Editor Menu (Cut / Copy / Paste / Min / Max)
+
+## Wiki "?" Icon (per-widget docs link)
+
 ## Resetting a Property
 
 ---

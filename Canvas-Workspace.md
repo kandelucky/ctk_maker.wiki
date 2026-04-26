@@ -16,7 +16,13 @@
 
 ## Zoom & Pan
 
+## Hand-Pan Tool / Middle-Mouse Pan
+
 ## Grid & Snapping
+
+## Bring to Front / Send to Back (z-order)
+
+## Right-Click Context Menu
 
 ## Preview = Reality
 

@@ -12,6 +12,10 @@
 
 ### Picking from Project Library
 
+### Folder Tree & Recursive Asset Scan
+
+### Thumbnail Preview & Info Panel
+
 ### Deduplication (SHA256)
 
 ## Lucide Icon Picker
