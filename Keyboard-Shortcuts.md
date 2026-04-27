@@ -1,6 +1,6 @@
 # Keyboard Shortcuts
 
-> Full cheat sheet for CTkMaker. Works on Latin, Georgian, Russian, and other non-Latin keyboard layouts (mapped by hardware keycode).
+> Full cheat sheet for CTkMaker. Works on any keyboard layout — non-Latin layouts are mapped by hardware keycode.
 
 ## File
 
@@ -94,7 +94,7 @@
 
 ## Notes
 
-- **Non-Latin layouts** — Georgian, Russian, etc. are supported via hardware keycode routing. `Ctrl+S` still saves even when the keyboard layout doesn't produce a Latin "S".
+- **Non-Latin layouts** — supported via hardware keycode routing. `Ctrl+S` still saves even when the active keyboard layout doesn't produce a Latin "S".
 - **Auto-repeat guard** — Holding `Ctrl+Z` does *not* rip through history. One press = one undo step. Same for `Ctrl+Y`.
 - **Entry / Text fields** — When focus is on a text input, the field's native copy/paste/select-all wins; the global shortcuts kick in everywhere else (canvas, palette, tree).
 
