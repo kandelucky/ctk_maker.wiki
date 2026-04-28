@@ -2,6 +2,12 @@
 
 > Send a bug report or feature request straight from the app — submit via GitHub or save as Markdown for email.
 
+## Why this matters
+
+CTkMaker is a one-person project, and good reports are what move it forward. A clear bug report — what you did, what you expected, what actually happened — saves hours of guessing and gets fixes shipped faster. Feature requests with a real use case behind them shape the roadmap. Either way, **thank you for taking the time to write one.**
+
+**Please check the [open issues](https://github.com/kandelucky/ctk_maker/issues) first** — your report may already be there. If it is, a 👍 or a comment with extra context is more useful than a duplicate.
+
 ## Open the reporter
 
 Toolbar button (far right) or `Help → Report a Bug`.
