@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Getting Started]]
+- [[Reporting-Bugs|Reporting Bugs]]
 
 **📖 [[User Guide]]**
 

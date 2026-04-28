@@ -26,6 +26,8 @@
 | Rename | `Ctrl+I` |
 | Delete | `Del` |
 | Select All | `Ctrl+A` |
+| Group | `Ctrl+G` |
+| Ungroup | `Ctrl+Shift+G` |
 
 ## Selection (on canvas)
 
