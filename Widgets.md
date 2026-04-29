@@ -1,61 +1,43 @@
 # Widgets
 
-> Every widget supported by the builder has a single descriptor file in [`app/widgets/`](https://github.com/kandelucky/ctk_visual_builder/tree/main/app/widgets) plus a wiki page here.
+> Every widget the builder ships. Each has a descriptor in `app/widgets/` and a wiki page here.
 
-🏗️ Work in progress.
+![Widget palette](images/widgets/01-palette.png)
 
-## Legend
+## Layouts
 
-- ✅ Descriptor implemented + documented
-- 🏗️ Partial / skeleton
-- ⬜ Not yet started
+- [[Vertical Layout]]
+- [[Horizontal Layout]]
+- [[Grid Layout]]
 
-## Catalog
+## Buttons
 
-### Layouts
-| # | Widget | Status |
-|---|---|---|
-| 1 | **[[Vertical Layout]]** | 🏗️ |
-| 2 | **[[Horizontal Layout]]** | 🏗️ |
-| 3 | **[[Grid Layout]]** | 🏗️ |
+- [[CTkButton]]
+- [[CTkSegmentedButton]]
 
-### Buttons
-| # | Widget | Status |
-|---|---|---|
-| 4 | **[[CTkButton]]** | 🏗️ |
-| 5 | **[[CTkSegmentedButton]]** | 🏗️ |
+## Display
 
-### Display
-| # | Widget | Status |
-|---|---|---|
-| 6 | **[[CTkLabel]]** | 🏗️ |
-| 7 | **[[Image]]** | 🏗️ |
-| 8 | **[[Card]]** | 🏗️ |
-| 9 | **[[CTkProgressBar]]** | 🏗️ |
+- [[CTkLabel]]
+- [[Image]]
+- [[Card]]
+- [[CTkProgressBar]]
 
-### Selection
-| # | Widget | Status |
-|---|---|---|
-| 10 | **[[CTkCheckBox]]** | 🏗️ |
-| 11 | **[[CTkRadioButton]]** | 🏗️ |
-| 12 | **[[CTkSwitch]]** | 🏗️ |
+## Selection
 
-### Input
-| # | Widget | Status |
-|---|---|---|
-| 13 | **[[CTkEntry]]** | 🏗️ |
-| 14 | **[[CTkTextbox]]** | 🏗️ |
-| 15 | **[[CTkComboBox]]** | 🏗️ |
-| 16 | **[[CTkOptionMenu]]** | 🏗️ |
-| 17 | **[[CTkSlider]]** | 🏗️ |
+- [[CTkCheckBox]]
+- [[CTkRadioButton]]
+- [[CTkSwitch]]
 
-### Containers
-| # | Widget | Status |
-|---|---|---|
-| 18 | **[[CTkFrame]]** | 🏗️ |
-| 19 | **[[CTkScrollableFrame]]** | 🏗️ |
-| 20 | **[[CTkTabview]]** | 🏗️ |
+## Input
 
-## See also
+- [[CTkEntry]]
+- [[CTkTextbox]]
+- [[CTkComboBox]]
+- [[CTkOptionMenu]]
+- [[CTkSlider]]
 
-- **[[Adding a New Widget]]** — developer guide
+## Containers
+
+- [[CTkFrame]]
+- [[CTkScrollableFrame]]
+- [[CTkTabview]]

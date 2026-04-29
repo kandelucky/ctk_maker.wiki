@@ -1,22 +1,10 @@
-# Python Script Import & Validation
+# Python Import
 
-> Opening an existing `.py` script in the builder, parsing it, and reporting errors.
+> Bring an existing `.py` script *into* the project as editable widgets *(planned)*.
 
-🏗️ Work in progress.
+![Python import](images/python-import/01-main.png)
 
-## Overview
-
-## Supported Syntax
-
-## Opening a Python Script
-
-## Validation & Error Reporting
-
-## What Becomes a Widget
-
-## Limitations
+To launch a `.py` *without* importing it, use [[Run Python Script]].
 
 ---
-**See also**
-- [[Exporting Code]]
-- [[Widgets]]
+**See also** — [[Run Python Script]] · [[Exporting Code]] · [[Widgets]]

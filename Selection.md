@@ -1,23 +1,23 @@
 # Selection
 
-> Single-select, multi-select (Shift/Ctrl), rubber-band selection.
+> Single-select, multi-select, and rubber-band selection.
 
-🏗️ Work in progress.
+![Selection](images/selection/01-main.png)
 
-## Single-Select
+## Gestures
 
-## Multi-Select (Shift / Ctrl)
+| Gesture | Result |
+|---|---|
+| Click widget | Select |
+| `Shift+Click` | Add to selection |
+| `Ctrl+Click` | Toggle in/out of selection |
+| Drag empty area | Rubber-band multi-select |
+| `Ctrl+A` | Select all on the active form |
+| `Esc` | Deselect all |
 
-## Rubber-Band Selection
+## Multi-select behavior
 
-## Select All / Deselect
-
-## Selection in Object Tree
-
-## What Changes When Multi-Selecting
+The Properties panel shows only properties common to all selected widgets. Mixed values are blanked. Editing a value applies to every selection member.
 
 ---
-**See also**
-- [[Canvas Workspace]]
-- [[Object Tree]]
-- [[Clipboard]]
+**See also** — [[Canvas Workspace]] · [[Object Tree]] · [[Clipboard]]

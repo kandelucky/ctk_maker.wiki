@@ -1,34 +1,33 @@
 # Properties Panel
 
-> Schema-driven editor for the selected widget.
+> Schema-driven editor for the selected widget. Each widget exposes its own grouped property list.
 
-🏗️ Work in progress.
+![Properties panel](images/properties-panel/01-main.png)
 
-## Overview
+## Editors
 
-## Property Groups
+| Type | Editor |
+|---|---|
+| Number | Inline field with drag-scrub |
+| Boolean | Toggle |
+| Enum | Dropdown |
+| Color | Tint picker + eyedropper + saved colors |
+| Multiline | Long text (textarea) |
+| Font | Font picker (project cascade + system fonts) |
+| Image | Project library + Lucide icons |
+| Segment values | Editable list for segmented-button items |
 
-## Editors (text, number, color, enum, boolean, font, image)
+## Groups & subgroups
 
-### Color Picker (Tint + Eyedropper + Saved Colors)
+Properties are grouped (Geometry, Rectangle, Colors…). Some subgroups have a master toggle (e.g. **Border** off → border properties hidden).
 
-### Font Editor (project font cascade)
+## Multi-select
 
-### Image Editor (project image library + Lucide icons)
+When several widgets are selected, only common properties are editable. Mixed values show a placeholder.
 
-## Subgroups & Master Toggles
+## Reset & wiki
 
-## Multi-Select Behavior
-
-## Drag-Scrub for Numeric Properties
-
-## Right-Click Inline Editor Menu (Cut / Copy / Paste / Min / Max)
-
-## Wiki "?" Icon (per-widget docs link)
-
-## Resetting a Property
+Right-click any row for **Reset to default**, cut/copy/paste, min/max. The **?** icon opens this widget's wiki page.
 
 ---
-**See also**
-- [[Widgets]]
-- [[Selection]]
+**See also** — [[Widgets]] · [[Selection]]

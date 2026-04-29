@@ -1,28 +1,29 @@
 # Exporting Code
 
-> Generate clean Python from your design.
+> Generate a runnable Python file from your design.
 
-🏗️ Work in progress.
+![Export](images/exporting-code/01-main.png)
 
-## Export Command
+## Run export
 
-## Output Structure
+**File → Export Python** — pick a destination `.py` (or `.zip`).
 
-## Main Form Output
+## Output
 
-## Dialog Form Output
+The export writes a **single Python file** alongside an `assets/` folder for any images/fonts your design references.
 
-## Nested Widgets & Layout
+| Document | Becomes |
+|---|---|
+| First document | `ctk.CTk` subclass — the `__main__` entry point |
+| Other documents | `ctk.CTkToplevel` subclasses — open from your code with `MyDialog(self)` |
 
-## Export as ZIP Archive
+If your design uses the enhanced dropdown, a `scrollable_dropdown.py` helper is copied next to the output file.
 
-## Open in Editor After Export
+## Options
 
-## Run Preview After Export
-
-## Customizing the Export
+- **Open in editor** after export
+- **Run preview** after export
+- **Export as `.zip`** archive (Python file + `assets/` + helper, all in one)
 
 ---
-**See also**
-- [[Forms and Documents]]
-- [[Python Import]]
+**See also** — [[Forms and Documents]] · [[Python Import]]

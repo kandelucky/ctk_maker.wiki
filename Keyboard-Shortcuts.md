@@ -2,6 +2,8 @@
 
 > Full cheat sheet for CTkMaker. Works on any keyboard layout — non-Latin layouts are mapped by hardware keycode.
 
+![Shortcuts](images/keyboard-shortcuts/01-main.png)
+
 ## File
 
 | Action | Shortcut |

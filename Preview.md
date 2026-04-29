@@ -1,20 +1,19 @@
 # Preview
 
-> "Preview = Reality" — what you see is what gets exported.
+> Preview = Reality. The canvas already renders with the live CTk runtime — the preview window just runs it without editor chrome.
 
-🏗️ Work in progress.
+![Preview](images/preview/01-main.png)
 
-## Preview = Reality Philosophy
+## Buttons
 
-## Live Preview on Canvas
+| Button | Shortcut | What runs |
+|---|---|---|
+| Preview Active form | `Ctrl+P` | Just the active form |
+| Preview (all forms) | `Ctrl+R` | Main form + all dialogs reachable from it |
 
-## Preview Button(s)
+## Closing
 
-## Preview a Single Form
-
-## Preview a Dialog
+Close the preview window to return to the editor. Builder state is unchanged.
 
 ---
-**See also**
-- [[Canvas Workspace]]
-- [[Exporting Code]]
+**See also** — [[Canvas Workspace]] · [[Exporting Code]]

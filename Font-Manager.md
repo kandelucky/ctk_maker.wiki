@@ -1,31 +1,28 @@
 # Font Manager
 
-> Custom font system — import .ttf/.otf, use system fonts, project-wide cascade.
+> Custom font system — import `.ttf`/`.otf`, use system fonts, project-wide cascade.
 
-🏗️ Work in progress.
+![Font manager](images/font-manager/01-main.png)
 
-## Overview
+## Cascade scope
 
-## Font Picker Dialog
+| Scope | Effect |
+|---|---|
+| This widget | Only the selected widget |
+| All [Type] | Every widget of the same type |
+| Whole project | Every form, every widget |
 
-## Importing a Font File (.ttf / .otf)
+## Import a font
 
-## Adding a System Font
+Drop a `.ttf` or `.otf` into the dialog (or pick from disk). It's copied into `assets/fonts/` and registered for the project.
 
-## Font Cascade (per-widget / per-type / project-wide)
+## System fonts
 
-## Scope: This Widget / All [Type] / Whole Project
+Pick any installed system font from the dropdown. Live multi-size preview included.
 
-## Live Preview (multi-size)
+## Export
 
-## Cascade Conflict Warning
-
-## Removing a Font (right-click row)
-
-## Export Behavior (tkextrafont auto-registration)
+Imported fonts are auto-registered via `tkextrafont` so the exported app loads them without extra setup.
 
 ---
-**See also**
-- [[Properties Panel]]
-- [[Assets Panel]]
-- [[Exporting Code]]
+**See also** — [[Properties Panel]] · [[Assets Panel]] · [[Exporting Code]]

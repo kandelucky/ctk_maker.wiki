@@ -1,17 +1,21 @@
 # Image
 
-> Non-interactive image widget. Wraps `CTkImage` (Pillow-based) for HiDPI-correct rendering.
+> Non-interactive image widget. Renders via `CTkImage` (Pillow-based) for HiDPI-correct rendering.
 
-🏗️ Work in progress.
+![Image](images/widgets/image/01-main.png)
 
-**Descriptor:** `app/widgets/image.py` · Uses [`customtkinter.CTkImage`](https://customtkinter.tomschimansky.com/documentation/utility-classes/image)
+Wraps [`customtkinter.CTkImage`](https://customtkinter.tomschimansky.com/documentation/utility-classes/image).
 
-## Geometry
-## Source (file path, light/dark variant)
-## Scaling
-## Alignment
+## Properties
+
+| Group | Properties |
+|---|---|
+| Geometry | `x`, `y`, `width`, `height` |
+| Source | file path, light variant, dark variant |
+| Scaling | `size`, fit mode |
+| Alignment | `anchor` |
+
+> Exact set comes from the descriptor in `app/widgets/image.py`.
 
 ---
-**See also**
-- [[Widgets]]
-- [[CTkLabel]]
+**See also** — [[Widgets]] · [[CTkLabel]] · [[Image and Icon Library]]

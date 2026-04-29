@@ -2,18 +2,22 @@
 
 > Container with tabs. Each tab holds its own set of child widgets.
 
-🏗️ Work in progress.
+![CTkTabview](images/widgets/ctktabview/01-main.png)
 
-**Descriptor:** `app/widgets/ctk_tabview.py` · Wraps [`customtkinter.CTkTabview`](https://customtkinter.tomschimansky.com/documentation/widgets/tabview)
+Wraps [`customtkinter.CTkTabview`](https://customtkinter.tomschimansky.com/documentation/widgets/tabview).
 
-## Geometry
-## Rectangle (radius, border)
-## Tabs (names, default, add/remove)
-## Colors (fg, tab_fg, tab_selected, text)
-## Anchor / Positioning
-## Children Per Tab
+## Properties
+
+| Group | Properties |
+|---|---|
+| Geometry | `x`, `y`, `width`, `height` |
+| Rectangle | `corner_radius`, `border_width` |
+| Tabs | tab names, default tab, add/remove |
+| Colors | `fg_color`, `segmented_button_fg_color`, `segmented_button_selected_color`, `text_color` |
+| Anchor | tab strip position (`n`, `nw`, `ne`, `s`, `sw`, `se`) |
+| Children | drop widgets inside the active tab |
+
+> Exact set comes from the descriptor in `app/widgets/ctk_tabview.py`.
 
 ---
-**See also**
-- [[Widgets]]
-- [[CTkFrame]]
+**See also** — [[Widgets]] · [[CTkFrame]]

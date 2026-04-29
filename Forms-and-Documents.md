@@ -1,34 +1,34 @@
 # Forms and Documents
 
-> Main form vs Dialog forms, All Forms dropdown, multi-document workflow.
+> Main form vs Dialog forms, the All Forms dropdown, multi-document workflow.
 
-🏗️ Work in progress.
+![Forms](images/forms-and-documents/01-main.png)
 
-## Main Form vs Dialog Form
+## Main vs Dialog
 
-## Creating a Dialog Form
+A project has one **Main form** (the entry window) and any number of **Dialog forms** (modal/secondary windows).
 
-## All Forms Dropdown
+## Add a Dialog
 
-## Switching Between Forms
+`Ctrl+M` or **Forms → Add Dialog**.
 
-## Form Properties (title, size, resizable, frameless)
+## All Forms dropdown
 
-### Window Title
+Toolbar dropdown listing every form in the project. Click to switch the active document.
 
-### Width / Height
+## Form properties
 
-### Resizable
+| Property | What it does |
+|---|---|
+| Title | Window title bar text |
+| Width / Height | Initial window size |
+| Resizable | Allow user to resize |
+| Frameless | Hide native title bar |
+| Appearance | Light / Dark / System |
 
-### Frameless
+## Export
 
-### Appearance & Theme
-
-## Per-Document Name Counter
-
-## Exporting Multiple Forms
+Each form exports as its own Python class. The Main form is the entry point.
 
 ---
-**See also**
-- [[Projects]]
-- [[Exporting Code]]
+**See also** — [[Projects]] · [[Exporting Code]]

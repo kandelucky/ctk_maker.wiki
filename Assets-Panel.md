@@ -1,29 +1,20 @@
 # Assets Panel
 
-> Project file tree — images, fonts, scripts, text. Docked tab + floating window (F10).
+> Project file tree — images, fonts, scripts, text. Docked tab + floating window (`F10`).
 
-🏗️ Work in progress.
+![Assets panel](images/assets-panel/01-main.png)
 
-## Overview
+## Folder structure
 
-## Docked vs Floating (F10)
+The panel mirrors the project's `assets/` folder. Standard subfolders: `images/`, `fonts/`, plus any custom folders you create.
 
-## Folder Structure (assets/images, fonts, custom)
+## + menu
 
-## + Menu (Image, Font, Folder, Text, Python, Lucide Icon)
+Add an **Image**, **Font**, **Folder**, **Text file**, **Python script**, or **Lucide icon** directly into the project.
 
-## Right-Click Context Menus
+## Right-click
 
-## Drag-and-Drop Move
-
-## Reveal in Explorer / Open With
-
-## Reimport
-
-## Per-Row Icons & Info Panel
+Reveal in Explorer, Open With, Reimport, Rename, Delete. Drag rows to move between folders.
 
 ---
-**See also**
-- [[Font Manager]]
-- [[Image and Icon Library]]
-- [[Projects]]
+**See also** — [[Font Manager]] · [[Image and Icon Library]] · [[Projects]]

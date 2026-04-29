@@ -1,18 +1,23 @@
 # Grid Layout
 
-> A CTkFrame preset that arranges its children in a rows × columns grid.
+> A `CTkFrame` palette preset with `layout_type = grid`. The frame is carved into `grid_rows × grid_cols` cells and children auto-flow into them.
 
-🏗️ Work in progress.
+![Grid layout](images/grid-layout/01-main.png)
 
-**Descriptor:** `app/widgets/ctk_frame.py` (layout preset)
+Wraps [`customtkinter.CTkFrame`](https://customtkinter.tomschimansky.com/documentation/widgets/frame).
 
-## Geometry
-## Rectangle / Border
-## Grid Properties (rows, columns, gaps, weights)
-## Children
+## Properties
+
+| Group | Properties |
+|---|---|
+| Geometry | `x`, `y`, `width`, `height` |
+| Rectangle | `corner_radius`, `border_enabled`, `border_width`, `border_color` |
+| Main Colors | `fg_color` |
+| Layout | `layout_type`, `layout_spacing`, `grid_rows`, `grid_cols` |
+
+Per-child hints (set on each member): `grid_sticky` (cell fill — empty = centered, `nsew` = fill).
+
+> Exact set comes from the descriptor in `app/widgets/ctk_frame.py`.
 
 ---
-**See also**
-- [[CTkFrame]]
-- [[Vertical Layout]]
-- [[Horizontal Layout]]
+**See also** — [[CTkFrame]] · [[Vertical Layout]] · [[Horizontal Layout]]

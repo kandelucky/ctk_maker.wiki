@@ -2,19 +2,22 @@
 
 > Generic rectangular container. Accepts child widgets.
 
-🏗️ Work in progress.
+![CTkFrame](images/widgets/ctkframe/01-main.png)
 
-**Descriptor:** `app/widgets/ctk_frame.py` · Wraps [`customtkinter.CTkFrame`](https://customtkinter.tomschimansky.com/documentation/widgets/frame)
+Wraps [`customtkinter.CTkFrame`](https://customtkinter.tomschimansky.com/documentation/widgets/frame).
 
-## Geometry
-## Rectangle (radius, border)
-## Colors (fg, border)
-## Children & Nesting
-## Layout Presets
+## Properties
 
-> See also **[[Vertical Layout]]**, **[[Horizontal Layout]]**, **[[Grid Layout]]** — CTkFrame presets with pre-configured layouts.
+| Group | Properties |
+|---|---|
+| Geometry | `x`, `y`, `width`, `height` |
+| Rectangle | `corner_radius`, `border_width` |
+| Colors | `fg_color`, `border_color` |
+| Children | drop widgets inside; absolute positioning by default |
+
+For pre-configured layout managers, see [[Vertical Layout]], [[Horizontal Layout]], [[Grid Layout]].
+
+> Exact set comes from the descriptor in `app/widgets/ctk_frame.py`.
 
 ---
-**See also**
-- [[Widgets]]
-- [[CTkScrollableFrame]]
+**See also** — [[Widgets]] · [[CTkScrollableFrame]]

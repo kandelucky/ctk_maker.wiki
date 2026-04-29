@@ -2,29 +2,27 @@
 
 > Hierarchy panel — nesting, drag-to-reparent, sibling reorder.
 
-🏗️ Work in progress.
+![Object Tree](images/object-tree/01-main.png)
 
-## The Tree
+## Selection sync
 
-## Parent / Child Nesting
+Click a row to select on canvas. Selecting on the canvas highlights the corresponding row.
 
-## Drag-to-Reparent
+## Reparent & reorder
 
-## Sibling Reorder
+Drag a row onto a container to reparent it. Drag between siblings to reorder.
 
-## Renaming Widgets
+## Rename
 
-## Selection Sync with Canvas
+Right-click → **Rename** or `Ctrl+I`.
 
-## Visibility & Lock Toggles
+## Visibility & lock
 
-## Filter by Widget Type
+Per-row toggles hide a widget from the canvas or lock it from edits.
 
-## Multi-Select & Drag
+## Context menu
 
-## Context Menu
+Right-click any row for cut, copy, paste, duplicate, group, ungroup, delete.
 
 ---
-**See also**
-- [[Selection]]
-- [[Canvas Workspace]]
+**See also** — [[Selection]] · [[Canvas Workspace]]

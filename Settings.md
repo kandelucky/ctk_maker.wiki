@@ -1,34 +1,18 @@
 # Settings
 
-> Application preferences. 5 tabs — Defaults, Workspace, Autosave, Notifications, Appearance.
+> Application preferences. Open with `Ctrl+,` or **Settings → Preferences…**.
 
-🏗️ Work in progress.
+![Settings](images/settings/01-main.png)
 
-## Opening Settings
+## Tabs
 
-> Settings → Preferences... · `Ctrl+,`
-
-## Defaults
-
-> New Project default save location, default width / height.
-
-## Workspace
-
-> Builder grid style, hex color picker swatch, spacing px (global override across documents).
-
-## Autosave
-
-> Interval (minutes), enable/disable, autosave file location.
-
-## Notifications
-
-> Reset dismissed warnings on OK.
-
-## Appearance
-
-> Theme dropdown (Light / Dark / System) — *coming soon*.
+| Tab | What's there |
+|---|---|
+| Defaults | Default save location, default form width / height |
+| Workspace | Grid style, color picker swatch, spacing px |
+| Autosave | Interval (minutes), enable/disable, autosave folder |
+| Notifications | Reset dismissed warnings |
+| Appearance | Theme dropdown — Light / Dark / System *(planned)* |
 
 ---
-**See also**
-- [[Projects]]
-- [[Interface Overview]]
+**See also** — [[Projects]] · [[Interface Overview]]

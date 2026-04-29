@@ -1,22 +1,25 @@
 # Clipboard
 
-> Copy, Cut, Paste, Duplicate (Ctrl+C / X / V / D).
+> Copy, Cut, Paste, Duplicate.
 
-🏗️ Work in progress.
+![Clipboard](images/clipboard/01-main.png)
 
-## Copy
+## Shortcuts
 
-## Cut
+| Action | Shortcut |
+|---|---|
+| Copy | `Ctrl+C` |
+| Cut | `Ctrl+X` |
+| Paste | `Ctrl+V` |
+| Duplicate | `Ctrl+D` |
 
-## Paste
+## Multi-widget clipboard
 
-## Duplicate
+Copying a multi-selection preserves the relative positions and the parent structure on paste.
 
-## Multi-Widget Clipboard
+## Paste between forms
 
-## Paste Between Forms
+The clipboard persists across forms — copy on one, switch via the All Forms dropdown, paste on another.
 
 ---
-**See also**
-- [[Selection]]
-- [[Keyboard Shortcuts]]
+**See also** — [[Selection]] · [[Keyboard Shortcuts]]

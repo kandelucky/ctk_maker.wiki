@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Getting Started]]
+- [[Keyboard Shortcuts]]
 - [[Reporting-Bugs|Reporting Bugs]]
 
 **📖 [[User Guide]]**
@@ -10,5 +11,4 @@
 
 **🛠 Develop**
 
-- [[Adding a New Widget]]
 - [[Contributing]]

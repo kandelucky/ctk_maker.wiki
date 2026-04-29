@@ -2,17 +2,21 @@
 
 > Sliding on/off toggle with a label.
 
-🏗️ Work in progress.
+![CTkSwitch](images/widgets/ctkswitch/01-main.png)
 
-**Descriptor:** `app/widgets/ctk_switch.py` · Wraps [`customtkinter.CTkSwitch`](https://customtkinter.tomschimansky.com/documentation/widgets/switch)
+Wraps [`customtkinter.CTkSwitch`](https://customtkinter.tomschimansky.com/documentation/widgets/switch).
 
-## Geometry
-## Switch (size, radius)
-## State (on/off, enabled)
-## Colors (fg, on, thumb, hover)
-## Text (text, font)
+## Properties
+
+| Group | Properties |
+|---|---|
+| Geometry | `x`, `y`, `width`, `height` |
+| Switch | `switch_width`, `switch_height`, `corner_radius` |
+| State | `variable`, `onvalue`, `offvalue`, `state` |
+| Colors | `fg_color`, `progress_color`, `button_color`, `button_hover_color`, `text_color` |
+| Text | `text`, `font` |
+
+> Exact set comes from the descriptor in `app/widgets/ctk_switch.py`.
 
 ---
-**See also**
-- [[Widgets]]
-- [[CTkCheckBox]]
+**See also** — [[Widgets]] · [[CTkCheckBox]]

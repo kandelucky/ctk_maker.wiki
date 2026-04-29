@@ -1,28 +1,24 @@
 # Projects
 
-> Creating, saving, loading projects. Recent files and dirty-state tracking.
+> Create, save, load. Recent files, autosave, recover from backup.
 
-🏗️ Work in progress.
+![Projects](images/projects/01-startup.png)
 
-## Creating a New Project
+## Create / Open
 
-## Startup Dialog
+The startup dialog offers **New Project** or **Open Recent**. From the menu: **File → New** (`Ctrl+N`) or **File → Open** (`Ctrl+O`).
 
-## Saving
+## Save
 
-## Opening an Existing Project
+`Ctrl+S` saves; `Ctrl+Shift+S` saves as. The title bar shows a `●` while there are unsaved changes.
 
-## Recent Files
+## Autosave & recover
 
-## Dirty State & Unsaved Changes
+Autosave writes a `.autosave` file at the configured interval (see [[Settings]] → Autosave). On next launch you're offered to recover if a newer autosave is found.
 
-## Autosave
+## File format
 
-## Recover from Backup (.bak / .autosave)
-
-## File Format (.ui)
+Single-page projects save as a `.ctkproj` JSON file. Multi-page projects use a folder layout (pages, metadata, backups managed together). Assets live alongside in the project folder.
 
 ---
-**See also**
-- [[Forms and Documents]]
-- [[Exporting Code]]
+**See also** — [[Forms and Documents]] · [[Exporting Code]]

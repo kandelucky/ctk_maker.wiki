@@ -1,32 +1,20 @@
-# Tools
+# Tools Menu
 
 > Power-user utilities for inspecting widgets and the underlying CTk library.
 
-🏗️ Work in progress.
+![Tools menu](images/tools-menu/01-main.png)
 
 ## Inspect CTk Widget
 
-### Opening the Inspector
+Side-by-side comparison of the builder's property schema vs the raw CustomTkinter signature.
 
-### Comparison Table (Builder schema vs CTk signature)
+| Marker | Meaning |
+|---|---|
+| ✓ Exposed | Surfaced in the Properties panel |
+| ⚠ CTk-only | Accepted by CTk but not editable here (typically runtime-only: `command`, `textvariable`) |
+| ★ Builder helper | Builder-side extra (x/y, font_*, border_enabled toggle) |
 
-### Status Indicators
-
-- ✓ **Exposed** — property surfaced in the builder Properties panel
-- ⚠ **CTk-only** — kwarg accepted by CTk but not editable in the builder (typically runtime-only: `command`, `textvariable`, …)
-- ★ **Builder helper** — extra builder-side property (x/y, font_*, border_enabled toggle)
-
-### Per-Widget Selection (palette-aligned dropdown)
-
-### Use Cases
-
-- Contributing a new descriptor property
-- Debugging a missing CTk kwarg
-- Comparing layout presets (Vertical / Horizontal / Grid Layout) against bare CTkFrame
-
-## (future Tools entries)
+Pick a widget from the palette-aligned dropdown to inspect.
 
 ---
-**See also**
-- [[Adding a New Widget]]
-- [[Properties Panel]]
+**See also** — [[Properties Panel]]

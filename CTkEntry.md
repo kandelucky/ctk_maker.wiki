@@ -2,17 +2,21 @@
 
 > Single-line text input field.
 
-🏗️ Work in progress.
+![CTkEntry](images/widgets/ctkentry/01-main.png)
 
-**Descriptor:** `app/widgets/ctk_entry.py` · Wraps [`customtkinter.CTkEntry`](https://customtkinter.tomschimansky.com/documentation/widgets/entry)
+Wraps [`customtkinter.CTkEntry`](https://customtkinter.tomschimansky.com/documentation/widgets/entry).
 
-## Geometry
-## Rectangle (radius, border)
-## Text (default, placeholder, font, justify)
-## Colors (fg, text, placeholder, border)
-## State (enabled, read-only)
+## Properties
+
+| Group | Properties |
+|---|---|
+| Geometry | `x`, `y`, `width`, `height` |
+| Rectangle | `corner_radius`, `border_width` |
+| Text | default text, `placeholder_text`, `font`, `justify` |
+| Colors | `fg_color`, `text_color`, `placeholder_text_color`, `border_color` |
+| State | `state` (normal / readonly / disabled) |
+
+> Exact set comes from the descriptor in `app/widgets/ctk_entry.py`.
 
 ---
-**See also**
-- [[Widgets]]
-- [[CTkTextbox]]
+**See also** — [[Widgets]] · [[CTkTextbox]]

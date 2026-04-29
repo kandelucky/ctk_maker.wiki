@@ -1,34 +1,47 @@
 # User Guide
 
-> End-user documentation for working with CTk Visual Builder.
+> End-user documentation for working with CTkMaker.
 
-🏗️ Work in progress.
+![Workspace overview](images/user-guide/01-overview.png)
 
-## Contents
+## Project & forms
 
-1. [[Interface Overview]] — tour of the main window
-2. [[Projects]] — creating, saving, loading, autosave, recover
-3. [[Forms and Documents]] — Main form, Dialog forms, All Forms dropdown
-4. [[Canvas Workspace]] — placing, moving, resizing widgets
-5. [[Selection]] — single, multi-select, rubber-band
-6. [[Grouping]] — tie sibling widgets together as one unit
-7. [[Object Tree]] — hierarchy, nesting, reparenting
-8. [[Properties Panel]] — schema-driven editors (color, font, image)
-9. [[Assets Panel]] — project file tree (images, fonts, scripts)
-10. [[Font Manager]] — custom fonts, project cascade
-11. [[Image and Icon Library]] — image picker + Lucide icons
-12. [[Settings]] — preferences and dismissed warnings
-13. [[Tools Menu]] — Inspect CTk Widget
-14. [[History Panel]] — docked undo/redo, time-travel
-15. [[Clipboard]] — copy, paste, duplicate
-16. [[Preview]] — preview = reality
-17. [[Exporting Code]] — generating Python
-18. [[Python Import]] — bringing a `.py` script *into* the project (planned)
-19. [[Run Python Script]] — visually preview any external `.py`
-20. [[Reporting Bugs]] — submit a bug or feature request from the app
-21. [[Keyboard Shortcuts]] — full cheat sheet
+- [[Projects]] — create, save, load, autosave, recover
+- [[Forms and Documents]] — Main form, Dialog forms, All Forms dropdown
 
-## See also
+## Editing on the canvas
 
-- [[Widgets]]
-- [[Getting Started]]
+- [[Interface Overview]] — tour of the main window
+- [[Canvas Workspace]] — placing, moving, resizing widgets
+- [[Selection]] — single, multi-select, rubber-band
+- [[Grouping]] — tie sibling widgets as one unit
+- [[Object Tree]] — hierarchy, nesting, reparenting
+
+## Properties & assets
+
+- [[Properties Panel]] — schema-driven editors
+- [[Assets Panel]] — project file tree
+- [[Font Manager]] — custom fonts, project cascade
+- [[Image and Icon Library]] — image picker + Lucide icons
+
+## Panels & tools
+
+- [[History Panel]] — undo/redo, time-travel
+- [[Clipboard]] — copy, paste, duplicate
+- [[Tools Menu]] — Inspect CTk Widget
+- [[Settings]] — preferences and dismissed warnings
+- [[Keyboard Shortcuts]] — full cheat sheet
+
+## Output
+
+- [[Preview]] — preview = reality
+- [[Exporting Code]] — generate Python
+- [[Run Python Script]] — preview any external `.py`
+- [[Python Import]] — bring a `.py` into the project *(planned)*
+
+## Help
+
+- [[Reporting Bugs]] — submit from the app
+
+---
+**See also** — [[Widgets]] · [[Getting Started]]

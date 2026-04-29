@@ -1,33 +1,28 @@
 # Canvas Workspace
 
-> Placing, moving, resizing widgets on the canvas.
+> The central area where you place and arrange widgets. What you see is what gets exported.
 
-🏗️ Work in progress.
+![Canvas](images/canvas-workspace/01-main.png)
 
-## The Canvas
+## Place a widget
 
-## Placing a Widget (drag from palette)
+Drag from the **Widget palette** onto the canvas, or double-click a palette item to drop at the center of the active form.
 
-## Moving
+## Move & resize
 
-## Resizing (handles)
+Drag the widget body to move. Drag any of the 8 handles to resize. Hold `Shift` while resizing to keep proportions.
 
-## Keyboard Nudge
+## Nudge
 
-## Zoom & Pan
+Arrow keys move the selection by 1 px. `Shift+Arrow` moves by 10 px.
 
-## Hand-Pan Tool / Middle-Mouse Pan
+## Zoom & pan
 
-## Grid & Snapping
+`Ctrl+Wheel` to zoom, `Ctrl+0` to reset. Middle-mouse drag pans, or press `H` for the Hand tool. Press `V` to return to the Edit tool.
 
-## Bring to Front / Send to Back (z-order)
+## Z-order
 
-## Right-Click Context Menu
-
-## Preview = Reality
+Right-click → **Bring to Front** / **Send to Back**.
 
 ---
-**See also**
-- [[Selection]]
-- [[Object Tree]]
-- [[Keyboard Shortcuts]]
+**See also** — [[Selection]] · [[Object Tree]] · [[Keyboard Shortcuts]]

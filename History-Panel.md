@@ -1,24 +1,18 @@
 # History Panel
 
-> Docked history of your actions. Visual undo / redo and time-travel.
+> Visual undo/redo with time-travel. Docked tab + floating window (`F9`).
 
-🏗️ Work in progress.
+![History panel](images/history-panel/01-main.png)
 
-## The Panel
+## Current state
 
-## Embeddable Tab vs Floating Window
+The ◉ marker shows where you are in history. Click any row to jump to that state.
 
-## ◉ Current State Marker
+## Coalescing
 
-## Undo / Redo
+Rapid edits (drag-scrub a number, color picker drag) are merged into a single history entry.
 
-## Click-to-Jump (Time-Travel)
-
-## Action Coalescing (rapid edits merged)
-
-## Clearing History
+> Undo / redo shortcuts: see [[Keyboard Shortcuts]].
 
 ---
-**See also**
-- [[Keyboard Shortcuts]]
-- [[Clipboard]]
+**See also** — [[Clipboard]]

@@ -1,24 +1,20 @@
 # Run Python Script
 
-> Launch any local `.py` as a subprocess to visually preview its UI without importing it into the project.
+> Launch any local `.py` as a subprocess to visually preview its UI — without importing it into the project.
 
-🏗️ Work in progress.
+![Run script](images/run-python-script/01-main.png)
 
-## Overview
+## Launch
 
-## Launching a Script (File menu / Toolbar)
+**File → Run Python Script…** or the toolbar entry. Pick a `.py` / `.pyw` file.
 
-## Use Cases (preview an exported app, inspect a third-party script)
+## What it does
 
-## Validation (.py / .pyw only)
+Spawns a fresh Python process running that file. The script's window opens alongside the builder. Editor state is untouched.
 
-## Last-Used Directory
+## What it is not
 
-## What This Is *Not*
-
-> See **[[Python Import]]** if you want to bring a script *into* the project as editable widgets.
+This does **not** parse the script or turn it into widgets. For that, see [[Python Import]].
 
 ---
-**See also**
-- [[Python Import]]
-- [[Exporting Code]]
+**See also** — [[Python Import]] · [[Exporting Code]]

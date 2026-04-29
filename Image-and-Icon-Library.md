@@ -1,39 +1,20 @@
 # Image & Icon Library
 
-> Project-scoped image picker + Lucide icon picker. Tinting, sizing, deduplication.
+> Project-scoped image picker + Lucide icon picker.
 
-🏗️ Work in progress.
+![Image library](images/image-and-icon-library/01-main.png)
 
-## Overview
+## Image picker
 
-## Image Picker
+Browse the project `assets/images/` tree, pick from the library, or import a file (auto-copied + deduplicated by SHA256).
 
-### Importing an Image (file → assets/images/)
+## Lucide picker
 
-### Picking from Project Library
+1700+ icons. Search by name or tag, browse by category. Output sizes: 24, 32, 48, 64, 96, 128 px. Tint via hex or color picker.
 
-### Folder Tree & Recursive Asset Scan
+## Asset tokens
 
-### Thumbnail Preview & Info Panel
-
-### Deduplication (SHA256)
-
-## Lucide Icon Picker
-
-### Browsing by Category
-
-### Searching by Name / Tag
-
-### Tinting (hex / color picker)
-
-### Output Size (24 / 32 / 48 / 64 / 96 / 128)
-
-## Asset Tokens (asset:images/...)
-
-## Export Behavior (relative paths + side-car copy)
+Picked images are stored as `asset:images/...` tokens — portable across machines. On export they become relative file paths and the files are copied next to the generated code.
 
 ---
-**See also**
-- [[Assets Panel]]
-- [[Properties Panel]]
-- [[Image]]
+**See also** — [[Assets Panel]] · [[Properties Panel]] · [[Image]]
