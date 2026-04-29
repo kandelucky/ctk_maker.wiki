@@ -20,6 +20,7 @@
 ## Properties & assets
 
 - [[Properties Panel]] — schema-driven editors
+- [[Variables]] — project-level shared values + property bindings
 - [[Assets Panel]] — project file tree
 - [[Font Manager]] — custom fonts, project cascade
 - [[Image and Icon Library]] — image picker + Lucide icons

@@ -19,6 +19,8 @@ The export writes a **single Python file** alongside an `assets/` folder for any
 
 If your design uses the enhanced dropdown, a `scrollable_dropdown.py` helper is copied next to the output file.
 
+Properties bound to a project [[Variables|variable]] become shared `tk.StringVar` / `IntVar` / `DoubleVar` / `BooleanVar` instances at the top of the generated class — clean two-way data flow with no extra wiring.
+
 ## Options
 
 - **Open in editor** after export

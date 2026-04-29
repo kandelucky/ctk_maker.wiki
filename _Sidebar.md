@@ -9,6 +9,8 @@
 
 **🧩 [[Widgets]]**
 
+**🔗 [[Variables]]**
+
 **🛠 Develop**
 
 - [[Contributing]]

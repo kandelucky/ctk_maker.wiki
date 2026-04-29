@@ -29,5 +29,14 @@ When several widgets are selected, only common properties are editable. Mixed va
 
 Right-click any row for **Reset to default**, cut/copy/paste, min/max. The **?** icon opens this widget's wiki page.
 
+## Variable bindings
+
+Two ways to bind a property to a project [[Variables|variable]]:
+
+- **Click the ◇** in a row's left gutter — opens the bind menu directly.
+- **Right-click the row** — context menu with **Bind to variable ▸** (lists existing variables + **Create variable…**), or **Unbind from: \<name\>** if already bound.
+
+Bound rows render with **◆** + an orange tint; the **✕** on the right unbinds. Updates propagate live to every widget bound to the same variable.
+
 ---
-**See also** — [[Widgets]] · [[Selection]]
+**See also** — [[Widgets]] · [[Selection]] · [[Variables]]
