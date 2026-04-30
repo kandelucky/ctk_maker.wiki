@@ -14,3 +14,4 @@
 **🛠 Develop**
 
 - [[Contributing]]
+- [[Component Categories]]
