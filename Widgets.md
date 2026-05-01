@@ -21,6 +21,7 @@
 - [[Image]]
 - [[Card]]
 - [[CTkProgressBar]]
+- [[CircularProgress]]
 
 ## Selection
 

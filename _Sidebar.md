@@ -11,6 +11,12 @@
 
 **🔗 [[Variables]]**
 
+**⚡ [[Event Handlers|Event-Handlers]]**
+
+**📦 [[Components]]**
+
+**🪟 [[Window Properties|Window-Properties]]**
+
 **🛠 Develop**
 
 - [[Contributing]]

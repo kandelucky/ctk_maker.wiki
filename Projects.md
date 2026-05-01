@@ -18,7 +18,24 @@ Autosave writes a `.autosave` file at the configured interval (see [[Settings]] 
 
 ## File format
 
-Single-page projects save as a `.ctkproj` JSON file. Multi-page projects use a folder layout (pages, metadata, backups managed together). Assets live alongside in the project folder.
+A CTkMaker project is a **folder**, not a single file. The folder is self-contained — pages, assets, behavior scripts, components, backups and autosaves all live inside, so moving or copying it preserves the whole project.
+
+```
+MyProject/
+├── project.json            ← marker + manifest (active page, font defaults)
+├── assets/
+│   ├── pages/*.ctkproj     ← one .ctkproj per page
+│   ├── images/             ← image assets
+│   ├── fonts/              ← bundled fonts
+│   └── scripts/<page>/     ← per-window behavior files (.py)
+├── components/             ← saved components (.ctkcomp)
+├── .backups/               ← rolling page backups
+└── .autosave/              ← page autosaves
+```
+
+**Open** asks for a folder; the loader reads `project.json` and opens the active page.
+
+**Legacy single-file projects** — pre-multi-page `.ctkproj` files still load. CTkMaker offers a one-shot conversion to the folder layout on first open.
 
 ---
 **See also** — [[Forms and Documents]] · [[Exporting Code]]

@@ -80,6 +80,12 @@
 | Assets window | `F10` |
 | Variables window | `F11` |
 
+## Behavior file
+
+| Action | Shortcut |
+|---|---|
+| Edit behavior file (active form) | `F7` |
+
 ## Settings & Help
 
 | Action | Shortcut |

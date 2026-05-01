@@ -18,17 +18,22 @@ Toolbar dropdown listing every form in the project. Click to switch the active d
 
 ## Form properties
 
-| Property | What it does |
-|---|---|
-| Title | Window title bar text |
-| Width / Height | Initial window size |
-| Resizable | Allow user to resize |
-| Frameless | Hide native title bar |
-| Appearance | Light / Dark / System |
+Right-click the empty canvas → **Window/Dialog Properties**. Full reference: [[Window Properties|Window-Properties]].
+
+## Rename a form
+
+The form's [[Event Handlers|behavior file]] (`assets/scripts/<page>/<window>.py`) and its class header rename in lockstep — comments and method bodies stay intact.
+
+## Delete a form
+
+A confirmation dialog surfaces widget / variable / handler-line counts and offers two paths for the `.py`:
+
+- **Delete** — routes the file to the OS recycle bin
+- **Save copy** — moves it to `<project>/assets/scripts_archive/<page>/`
 
 ## Export
 
-Each form exports as its own Python class. The Main form is the entry point.
+Each form exports as its own Python class. The Main form is the entry point. Forms with bound handlers also import their behavior file: `from assets.scripts.<page>.<window> import <Class>Page`.
 
 ---
-**See also** — [[Projects]] · [[Exporting Code]]
+**See also** — [[Projects]] · [[Window Properties|Window-Properties]] · [[Event Handlers|Event-Handlers]] · [[Exporting Code]]

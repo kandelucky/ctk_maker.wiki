@@ -19,7 +19,25 @@ The export writes a **single Python file** alongside an `assets/` folder for any
 
 If your design uses the enhanced dropdown, a `scrollable_dropdown.py` helper is copied next to the output file.
 
-Properties bound to a project [[Variables|variable]] become shared `tk.StringVar` / `IntVar` / `DoubleVar` / `BooleanVar` instances at the top of the generated class — clean two-way data flow with no extra wiring.
+Properties bound to a [[Variables|variable]] become shared `tk.StringVar` / `IntVar` / `DoubleVar` / `BooleanVar` instances at the top of the generated class — clean two-way data flow with no extra wiring.
+
+## Behavior files
+
+Forms with bound [[Event Handlers|event handlers]] also import their behavior file:
+
+```python
+from assets.scripts.<page>.<window> import <Class>Page
+…
+self._behavior = <Class>Page()
+self._behavior.setup(self)
+```
+
+Each event becomes either:
+
+- `command=self._behavior.method_name` (single action) or `command=lambda: (self._behavior.m1(), self._behavior.m2())` (multi-action chain) — for `command=` events
+- `widget.bind(seq, self._behavior.method_name, add="+")` — for bind-style events (`<Return>`, `<FocusOut>`, …)
+
+The `assets/scripts/` folder is copied next to the output `.py` (or zipped with it).
 
 ## Options
 
@@ -28,4 +46,4 @@ Properties bound to a project [[Variables|variable]] become shared `tk.StringVar
 - **Export as `.zip`** archive (Python file + `assets/` + helper, all in one)
 
 ---
-**See also** — [[Forms and Documents]] · [[Python Import]]
+**See also** — [[Forms and Documents]] · [[Event Handlers|Event-Handlers]] · [[Python Import]]

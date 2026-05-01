@@ -24,5 +24,9 @@ Per-row toggles hide a widget from the canvas or lock it from edits.
 
 Right-click any row for cut, copy, paste, duplicate, group, ungroup, delete.
 
+## Handler marker
+
+A widget with at least one bound [[Event Handlers|event handler]] shows a **▶** glyph after its name.
+
 ---
 **See also** — [[Selection]] · [[Canvas Workspace]]

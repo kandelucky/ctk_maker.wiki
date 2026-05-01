@@ -1,6 +1,6 @@
 # Component Categories
 
-A short guide to picking the right category when you publish a component to the CTkMaker Hub. Each section lists what fits, what doesn't, and a few concrete examples.
+A short guide to picking the right category when you publish a component to the [CTkMaker Hub](https://kandelucky.github.io/ctkMaker-component-library/). Each section lists what fits, what doesn't, and a few concrete examples.
 
 If your component genuinely overlaps two categories, pick the one that best describes its **primary purpose** — the thing a user would search for if they wanted to find it.
 
