@@ -38,4 +38,4 @@ MyProject/
 **Legacy single-file projects** — pre-multi-page `.ctkproj` files still load. CTkMaker offers a one-shot conversion to the folder layout on first open.
 
 ---
-**See also** — [[Forms and Documents]] · [[Exporting Code]]
+**See also** — [[Windows and Dialogs|Windows-and-Dialogs]] · [[Exporting Code]]

@@ -46,4 +46,4 @@ The `assets/scripts/` folder is copied next to the output `.py` (or zipped with 
 - **Export as `.zip`** archive (Python file + `assets/` + helper, all in one)
 
 ---
-**See also** — [[Forms and Documents]] · [[Event Handlers|Event-Handlers]] · [[Python Import]]
+**See also** — [[Windows and Dialogs|Windows-and-Dialogs]] · [[Event Handlers|Event-Handlers]] · [[Python Import]]

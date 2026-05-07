@@ -75,4 +75,4 @@ The Publish form caps total size at **25 MB** (the Hub's GitHub Discussions atta
 Browse and download community components at **kandelucky.github.io/ctkMaker-component-library/**. Categories follow the [[Component Categories]] guide.
 
 ---
-**See also** — [[Component Categories]] · [[Variables]] · [[Forms and Documents]]
+**See also** — [[Component Categories]] · [[Variables]] · [[Windows and Dialogs|Windows-and-Dialogs]]

@@ -67,4 +67,4 @@ A read-only group surfaces every [[Variables|local variable]] declared on the fo
 A read-only group surfaces every [[Object References|Object-References]] **local** ref declared on the form (per-widget refs). The Window/Dialog itself can also register as a project-wide **global** ref via the **Window-Global Reference** toggle. See the dedicated page for the full picture.
 
 ---
-**See also** — [[Forms and Documents|Forms-and-Documents]] · [[Variables]] · [[Object References|Object-References]] · [[Canvas Workspace]]
+**See also** — [[Windows and Dialogs|Windows-and-Dialogs]] · [[Variables]] · [[Object References|Object-References]] · [[Canvas Workspace]]

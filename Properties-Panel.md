@@ -23,7 +23,7 @@ Properties are grouped per widget. Group order follows a **Content → Layout �
 
 ## Hover tooltips
 
-Hovering a label cell pops a tooltip with the row's purpose and constraints (e.g. "Best Fit derives `font_size` from the box; the Size row disables while it's on"). Event-header rows show a one-line description of when the event fires plus any caveat — `<Motion>` and `<Configure>` warn about high frequency; `<FocusIn>` / `<KeyPress>` warn that they need `takefocus=True`.
+Hovering a label cell pops a tooltip with the row's purpose and constraints (e.g. "Auto Fit derives `font_size` from the box; the Size row disables while it's on"). Event-header rows show a one-line description of when the event fires plus any caveat — `<Motion>` and `<Configure>` warn about high frequency; `<FocusIn>` / `<KeyPress>` warn that they need `takefocus=True`.
 
 ## Multi-select
 

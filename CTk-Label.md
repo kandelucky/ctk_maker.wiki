@@ -12,7 +12,7 @@ Groups appear in the panel in **Content → Layout → Visual → Behavior** ord
 
 | Group | Properties |
 |---|---|
-| Text | `text`, `font_family`, `font_size`, `font_autofit` (Best Fit), Style (`bold` / `italic` / `underline` / `strike`), `justify`, Wrap (`enabled` / `wraplength`), `text_color`, `text_color_disabled` |
+| Text | `text`, `font_family`, `font_size`, `font_autofit` (Auto Fit), Style (`bold` / `italic` / `underline` / `strike`), `justify`, Wrap (`enabled` / `wraplength`), `text_color`, `text_color_disabled` |
 | Icon | `image`, `image_color`, `image_color_disabled`, `image_width` / `image_height`, `compound`, `preserve_aspect` |
 | Geometry | `x`, `y`, `width`, `height` |
 | Alignment | `anchor`, `padx`, `pady` |
@@ -22,7 +22,7 @@ Groups appear in the panel in **Content → Layout → Visual → Behavior** ord
 
 Notable behaviour:
 
-- **Best Fit** derives `font_size` from the widget box + text. Toggling off restores the pre-autofit size.
+- **Auto Fit** derives `font_size` from the widget box + text. Toggling off restores the pre-autofit size.
 - **Wrap** falls back to widget width when `wraplength` is `0`.
 - **Preserve Aspect** locks `image_height` to the icon's native ratio.
 - Disabled visuals are manual — `label_enabled=False` swaps `text_color` to `text_color_disabled` and uses `image_color_disabled` if set, instead of Tk's native white-wash.

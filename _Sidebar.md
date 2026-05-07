@@ -17,7 +17,7 @@
 
 **📦 [[Components]]**
 
-**📂 [[Forms and Documents|Forms-and-Documents]]**
+**📂 [[Windows and Dialogs|Windows-and-Dialogs]]**
 
 **🪟 [[Window Properties|Window-Properties]]**
 
