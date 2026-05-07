@@ -6,13 +6,15 @@
 
 ## Properties
 
+Groups appear in the panel in **Content → Layout → Visual** order.
+
 | Group | Properties |
 |---|---|
+| Progress | `initial_percent` (0–100) |
+| Text | `show_text`, `text_format`, `text_color`, `font_size`, `font_bold` |
 | Geometry | `x`, `y`, `width`, `height` |
 | Ring | `thickness` |
-| Progress | `initial_percent` (0–100) |
 | Main Colors | `fg_color` (track), `progress_color` (fill) |
-| Text | `show_text`, `text_format`, `text_color`, `font_size`, `font_bold` |
 
 The `text_format` string supports `{percent}` as a placeholder — e.g. `{percent}%` or `Loading {percent}…`.
 

@@ -8,13 +8,15 @@ Wraps [`customtkinter.CTkSwitch`](https://customtkinter.tomschimansky.com/docume
 
 ## Properties
 
+Groups appear in the panel in **Content → Layout → Visual → Behavior** order.
+
 | Group | Properties |
 |---|---|
+| Text | `text`, `font`, `text_color` |
 | Geometry | `x`, `y`, `width`, `height` |
-| Switch | `switch_width`, `switch_height`, `corner_radius` |
-| State | `variable`, `onvalue`, `offvalue`, `state` |
-| Colors | `fg_color`, `progress_color`, `button_color`, `button_hover_color`, `text_color` |
-| Text | `text`, `font` |
+| Toggle | `switch_width`, `switch_height`, `corner_radius`, button length |
+| Main Colors | `fg_color` (off), `progress_color` (on), `button_color`, `button_hover_color` |
+| Button Interaction | `state`, hover effect, initial on, `variable`, `onvalue`, `offvalue` |
 
 > Exact set comes from the descriptor in `app/widgets/ctk_switch.py`.
 

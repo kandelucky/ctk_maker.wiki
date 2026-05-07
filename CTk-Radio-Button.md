@@ -8,14 +8,15 @@ Wraps [`customtkinter.CTkRadioButton`](https://customtkinter.tomschimansky.com/d
 
 ## Properties
 
+Groups appear in the panel in **Content → Layout → Visual → Behavior** order.
+
 | Group | Properties |
 |---|---|
+| Text | `text`, `font`, `text_color` |
 | Geometry | `x`, `y`, `width`, `height` |
-| Radio | `radiobutton_width`, `radiobutton_height`, `corner_radius`, `border_width` |
-| Group | `variable`, `value` |
-| State | `state` |
-| Colors | `fg_color`, `hover_color`, `border_color`, `text_color` |
-| Text | `text`, `font` |
+| Dot | `radiobutton_width`, `radiobutton_height`, `corner_radius`, `border_width`, `border_color` |
+| Main Colors | `fg_color`, `hover_color` |
+| Button Interaction | `state`, hover effect, `variable`, `value` |
 
 > Exact set comes from the descriptor in `app/widgets/ctk_radio_button.py`.
 

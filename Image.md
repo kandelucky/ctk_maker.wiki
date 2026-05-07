@@ -8,12 +8,14 @@ Wraps [`customtkinter.CTkImage`](https://customtkinter.tomschimansky.com/documen
 
 ## Properties
 
+Groups appear in the panel in **Content → Layout → Visual** order.
+
 | Group | Properties |
 |---|---|
-| Geometry | `x`, `y`, `width`, `height` |
-| Source | file path, light variant, dark variant |
-| Scaling | `size`, fit mode |
-| Alignment | `anchor` |
+| Image | file path, preserve aspect |
+| Tint | optional normal-state colour overlay (icon-style tint) |
+| Geometry | `x`, `y`, `width`, `height` (= image pixel size) |
+| Main Colors | background colour (transparent by default) |
 
 > Exact set comes from the descriptor in `app/widgets/image.py`.
 

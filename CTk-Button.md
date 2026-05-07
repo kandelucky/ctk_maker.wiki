@@ -8,15 +8,16 @@ Wraps [`customtkinter.CTkButton`](https://customtkinter.tomschimansky.com/docume
 
 ## Properties
 
+Groups appear in the panel in **Content → Layout → Visual → Behavior** order.
+
 | Group | Properties |
 |---|---|
+| Text | `text`, `font`, alignment, `text_color`, `text_color_disabled` |
+| Icon | `image`, size, tint, `compound`, preserve aspect |
 | Geometry | `x`, `y`, `width`, `height` |
 | Rectangle | `corner_radius`, `border_width`, `border_color` |
-| Interaction | `state`, `command` |
-| Colors | `fg_color`, `hover_color`, `text_color`, `text_color_disabled` |
-| Text | `text`, `font` |
-| Icon | `image`, `compound`, `image_padding` |
-| Alignment | `anchor` |
+| Main Colors | `fg_color`, `hover_color` |
+| Button Interaction | `state`, hover effect, `command` |
 
 > Exact set comes from the descriptor in `app/widgets/ctk_button.py`.
 

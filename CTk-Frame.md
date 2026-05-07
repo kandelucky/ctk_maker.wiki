@@ -8,12 +8,14 @@ Wraps [`customtkinter.CTkFrame`](https://customtkinter.tomschimansky.com/documen
 
 ## Properties
 
+Groups appear in the panel in **Layout → Visual → Behavior** order (Frame has no Content fields).
+
 | Group | Properties |
 |---|---|
 | Geometry | `x`, `y`, `width`, `height` |
-| Rectangle | `corner_radius`, `border_width` |
-| Colors | `fg_color`, `border_color` |
-| Children | drop widgets inside; absolute positioning by default |
+| Rectangle | `corner_radius`, `border_width`, `border_color` |
+| Main Colors | `fg_color` |
+| Layout | children geometry manager (`vbox` / `hbox` / `grid` / `place`) |
 
 For pre-configured layout managers, see [[Vertical Layout]], [[Horizontal Layout]], [[Grid Layout]].
 

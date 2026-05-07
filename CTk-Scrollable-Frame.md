@@ -8,14 +8,16 @@ Wraps [`customtkinter.CTkScrollableFrame`](https://customtkinter.tomschimansky.c
 
 ## Properties
 
+Groups appear in the panel in **Content → Layout → Visual → Behavior** order.
+
 | Group | Properties |
 |---|---|
+| Label | `label_text`, alignment, `label_font`, `label_text_color`, `label_fg_color` |
 | Geometry | `x`, `y`, `width`, `height` |
-| Rectangle | `corner_radius`, `border_width` |
-| Colors | `fg_color`, `border_color`, `scrollbar_button_color`, `scrollbar_button_hover_color` |
-| Scrollbar | `orientation` (vertical / horizontal) |
-| Label | `label_text`, `label_font`, `label_text_color`, `label_fg_color` |
-| Children | drop widgets inside |
+| Rectangle | `corner_radius`, `border_width`, `border_color` |
+| Main Colors | `fg_color` |
+| Scrollbar | `orientation` (init-only), `scrollbar_button_color`, `scrollbar_button_hover_color` |
+| Layout | child spacing (orientation-driven) |
 
 > Exact set comes from the descriptor in `app/widgets/ctk_scrollable_frame.py`.
 

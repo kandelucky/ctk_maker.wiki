@@ -8,14 +8,16 @@ Wraps [`customtkinter.CTkSlider`](https://customtkinter.tomschimansky.com/docume
 
 ## Properties
 
+Groups appear in the panel in **Content → Layout → Visual → Behavior** order.
+
 | Group | Properties |
 |---|---|
+| Value Range | `from_`, `to`, `number_of_steps`, initial `value` |
 | Geometry | `x`, `y`, `width`, `height` |
-| Range | `from_`, `to`, `number_of_steps` |
 | Orientation | `horizontal` / `vertical` |
-| Value | current `value` |
-| Rectangle | `height`, `corner_radius`, `border_width` |
-| Colors | `fg_color`, `progress_color`, `button_color`, `button_hover_color`, `border_color` |
+| Rectangle | track `corner_radius`, button `corner_radius`, button length (pill when > 0), `border_width`, `border_color` |
+| Main Colors | `fg_color` (track), `progress_color`, `button_color`, `button_hover_color` |
+| Button Interaction | `state`, hover effect |
 
 > Exact set comes from the descriptor in `app/widgets/ctk_slider.py`.
 

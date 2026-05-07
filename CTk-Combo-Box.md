@@ -8,14 +8,18 @@ Wraps [`customtkinter.CTkComboBox`](https://customtkinter.tomschimansky.com/docu
 
 ## Properties
 
+Groups appear in the panel in **Content → Layout → Visual → Behavior** order.
+
 | Group | Properties |
 |---|---|
+| Values | `values`, default value |
+| Text | `font`, alignment, `text_color` |
 | Geometry | `x`, `y`, `width`, `height` |
 | Rectangle | `corner_radius`, `border_width` |
-| Values | `values`, default value |
-| Button | `button_color`, `button_hover_color` |
-| Dropdown | `dropdown_fg_color`, `dropdown_hover_color`, `dropdown_text_color`, `dropdown_font` |
-| Text | `font`, `text_color` |
+| Main Colors | `fg_color`, `button_color`, `button_hover_color` |
+| Dropdown Colors | `dropdown_fg_color`, `dropdown_hover_color`, `dropdown_text_color` |
+| Dropdown Layout | popup geometry, `dropdown_font`, border |
+| Button Interaction | `state`, hover effect |
 
 > Exact set comes from the descriptor in `app/widgets/ctk_combo_box.py`.
 

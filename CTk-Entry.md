@@ -8,13 +8,16 @@ Wraps [`customtkinter.CTkEntry`](https://customtkinter.tomschimansky.com/documen
 
 ## Properties
 
+Groups appear in the panel in **Content → Layout → Visual → Behavior** order.
+
 | Group | Properties |
 |---|---|
+| Content | initial text, `placeholder_text` |
+| Text | `font`, `justify`, `text_color`, `placeholder_text_color` |
 | Geometry | `x`, `y`, `width`, `height` |
-| Rectangle | `corner_radius`, `border_width` |
-| Text | default text, `placeholder_text`, `font`, `justify` |
-| Colors | `fg_color`, `text_color`, `placeholder_text_color`, `border_color` |
-| State | `state` (normal / readonly / disabled) |
+| Rectangle | `corner_radius`, `border_width`, `border_color` |
+| Main Colors | `fg_color` |
+| Button Interaction | `state` (normal / readonly / disabled) |
 
 > Exact set comes from the descriptor in `app/widgets/ctk_entry.py`.
 
