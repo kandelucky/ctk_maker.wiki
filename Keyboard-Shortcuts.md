@@ -2,7 +2,7 @@
 
 > Full cheat sheet for CTkMaker. Works on any keyboard layout — non-Latin layouts are mapped by hardware keycode.
 
-![Shortcuts](images/keyboard-shortcuts/01-main.png)
+<!-- TODO screenshot: ![Shortcuts](images/keyboard-shortcuts/01-main.png) -->
 
 ## File
 
@@ -17,19 +17,19 @@
 
 ## Edit
 
-| Action | Shortcut |
-|---|---|
-| Undo | `Ctrl+Z` |
-| Redo | `Ctrl+Y` · `Ctrl+Shift+Z` |
-| Cut | `Ctrl+X` |
-| Copy | `Ctrl+C` |
-| Paste | `Ctrl+V` |
-| Duplicate | `Ctrl+D` |
-| Rename | `Ctrl+I` |
-| Delete | `Del` |
-| Select All | `Ctrl+A` |
-| Group | `Ctrl+G` |
-| Ungroup | `Ctrl+Shift+G` |
+| Action     | Shortcut                  |
+| ---------- | ------------------------- |
+| Undo       | `Ctrl+Z`                  |
+| Redo       | `Ctrl+Y`                  |
+| Cut        | `Ctrl+X`                  |
+| Copy       | `Ctrl+C`                  |
+| Paste      | `Ctrl+V`                  |
+| Duplicate  | `Ctrl+D`                  |
+| Rename     | `Ctrl+I`                  |
+| Delete     | `Del`                     |
+| Select All | `Ctrl+A`                  |
+| Group      | `Ctrl+G`                  |
+| Ungroup    | `Ctrl+Shift+G`            |
 
 ## Selection (on canvas)
 
@@ -52,8 +52,11 @@
 
 | Action | Shortcut |
 |---|---|
-| Edit / Select tool | `V` |
-| Hand / Pan tool | `H` |
+| Edit tool | `Q` |
+| Select tool | `W` |
+| Hand / Pan tool | `E` |
+
+> Layout-aware: Q/W/E fire by hardware keycode, so the same physical keys work on non-Latin keyboard layouts.
 
 ## Zoom
 
@@ -78,7 +81,7 @@
 | Object Tree window | `F8` |
 | History window | `F9` |
 | Assets window | `F10` |
-| Variables window | `F11` |
+| Data window (variables + object references) | `F11` |
 
 ## Behavior file
 
@@ -95,13 +98,14 @@
 
 ## Mouse
 
-| Action | Mouse |
-|---|---|
-| Pan canvas | Middle-mouse drag |
-| Zoom canvas | `Ctrl+Wheel` |
-| Context menu | Right-click |
-| Resize widget | Drag any of 8 handles |
-| Drag-scrub a number | Left-click drag in Properties row |
+| Action                | Mouse                             |
+| --------------------- | --------------------------------- |
+| Pan canvas            | Middle-mouse drag                 |
+| Zoom canvas           | `Ctrl+Wheel`                      |
+| Context menu          | Right-click                       |
+| Resize widget         | Drag any of 8 handles             |
+| Resize proportionally | `Shift` + drag a handle           |
+| Drag-scrub a number   | Left-click drag in Properties row |
 
 ## Notes
 
@@ -111,6 +115,6 @@
 
 ---
 **See also**
-- [[User Guide]]
+- [[User-Guide]]
 - [[Canvas Workspace]]
 - [[Selection]]

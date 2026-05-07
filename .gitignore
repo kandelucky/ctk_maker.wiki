@@ -4,3 +4,7 @@
 *.swp
 .DS_Store
 Thumbs.db
+
+# Internal working docs (not for the public wiki)
+WIKI_AUDIT.md
+CustomTkinter-Docs-Mapping.md

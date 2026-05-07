@@ -2,9 +2,9 @@
 
 > Numeric value selector — drag a knob along a bar.
 
-![CTkSlider](images/widgets/ctkslider/01-main.png)
-
 Wraps [`customtkinter.CTkSlider`](https://customtkinter.tomschimansky.com/documentation/widgets/slider).
+
+<!-- TODO screenshot: ![CTkSlider](images/widgets/ctkslider/01-main.png) -->
 
 ## Properties
 
@@ -20,4 +20,4 @@ Wraps [`customtkinter.CTkSlider`](https://customtkinter.tomschimansky.com/docume
 > Exact set comes from the descriptor in `app/widgets/ctk_slider.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkProgressBar]]
+**See also** — [[Widgets]] · [[CTkProgressBar|CTk-Progress-Bar]] · [CustomTkinter docs](https://customtkinter.tomschimansky.com/documentation/widgets/slider)

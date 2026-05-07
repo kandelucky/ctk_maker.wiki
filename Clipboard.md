@@ -2,7 +2,7 @@
 
 > Copy, Cut, Paste, Duplicate.
 
-![Clipboard](images/clipboard/01-main.png)
+<!-- TODO screenshot: ![Clipboard](images/clipboard/01-main.png) -->
 
 ## Shortcuts
 

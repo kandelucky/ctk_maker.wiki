@@ -2,9 +2,9 @@
 
 > A `CTkFrame` palette preset with `layout_type = hbox`. Children are arranged in a row and the frame manages their geometry.
 
-![Horizontal layout](images/horizontal-layout/01-main.png)
-
 Wraps [`customtkinter.CTkFrame`](https://customtkinter.tomschimansky.com/documentation/widgets/frame).
+
+<!-- TODO screenshot: ![Horizontal layout](images/horizontal-layout/01-main.png) -->
 
 ## Properties
 
@@ -20,4 +20,4 @@ Per-child hints (set on each member): `stretch` (`fixed` / `fill` / `grow`).
 > Exact set comes from the descriptor in `app/widgets/ctk_frame.py`.
 
 ---
-**See also** — [[CTkFrame]] · [[Vertical Layout]] · [[Grid Layout]]
+**See also** — [[CTkFrame|CTk-Frame]] · [[Vertical Layout]] · [[Grid Layout]]

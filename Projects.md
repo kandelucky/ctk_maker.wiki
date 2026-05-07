@@ -2,7 +2,7 @@
 
 > Create, save, load. Recent files, autosave, recover from backup.
 
-![Projects](images/projects/01-startup.png)
+<!-- TODO screenshot: ![Projects](images/projects/01-startup.png) -->
 
 ## Create / Open
 

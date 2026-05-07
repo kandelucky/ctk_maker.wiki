@@ -12,13 +12,13 @@ CTkMaker is a one-person project, and good reports are what move it forward. A c
 
 Toolbar button (far right) or `Help → Report a Bug`.
 
-![Toolbar button](images/reporting/01-toolbar-button.png)
+<!-- TODO screenshot: ![Toolbar button](images/reporting/01-toolbar-button.png) -->
 
 ## Pick a track
 
 Bug Report (orange) or Feature Request (cyan). The **Browse open issues first →** link checks for duplicates — Ctrl/Cmd+Click to open in a new tab.
 
-![Picker](images/reporting/02-picker.png)
+<!-- TODO screenshot: ![Picker](images/reporting/02-picker.png) -->
 
 ## Fill the form
 
@@ -27,8 +27,9 @@ Bug Report (orange) or Feature Request (cyan). The **Browse open issues first �
 
 Fields marked `*` need 10+ words. Environment (OS, Python, CTkMaker, customtkinter, Tk, screen) is auto-detected. Use **← Change mode** to switch tracks.
 
-![Bug form](images/reporting/03-bug-form.png)
-![Feature form](images/reporting/04-feature-form.png)
+<!-- TODO screenshot: ![Bug form](images/reporting/03-bug-form.png) -->
+
+<!-- TODO screenshot: ![Feature form](images/reporting/04-feature-form.png) -->
 
 ## Submit
 
@@ -37,15 +38,28 @@ Press **Report** to choose a route:
 - **On GitHub** — *Open in Browser* (pre-filled issue) or *Copy URL*
 - **By Email** — *Save as File...* writes a `.md`; **Copy** grabs the destination address
 
-![Submit dialog](images/reporting/05-submit-dialog.png)
+The same templates are also reachable from GitHub's **Issues → New issue**.
 
-The same templates are also reachable from GitHub's **Issues → New issue**:
+<!-- TODO screenshot: ![Submit dialog](images/reporting/05-submit-dialog.png) -->
 
-![GitHub templates](images/reporting/06-github-templates.png)
+<!-- TODO screenshot: ![GitHub templates](images/reporting/06-github-templates.png) -->
 
 ## Attachments
 
 Drag a screenshot or video into a textarea — works on the GitHub page after submit and in most email clients.
+
+## If the app crashes
+
+A crash dialog opens automatically with the full traceback in a scrollable text area. Two buttons help you turn it into a useful bug report:
+
+| Button | What it does |
+|---|---|
+| Copy traceback | Copies the traceback to the clipboard |
+| Open log file | Opens `%TEMP%/ctkmaker_crash.log` in your default editor |
+
+Paste the traceback into the **Description** field of the bug form (after the steps that caused the crash). The log file accumulates every crash since first launch — handy if a problem only happens on startup.
+
+Both startup crashes and crashes inside the running app route through the same dialog, so nothing vanishes silently — even when CTkMaker is launched via a `pythonw.exe` shortcut without a console.
 
 ---
 **See also** — [[User Guide]] · [[Keyboard Shortcuts]]

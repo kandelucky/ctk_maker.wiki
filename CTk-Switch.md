@@ -2,9 +2,9 @@
 
 > Sliding on/off toggle with a label.
 
-![CTkSwitch](images/widgets/ctkswitch/01-main.png)
-
 Wraps [`customtkinter.CTkSwitch`](https://customtkinter.tomschimansky.com/documentation/widgets/switch).
+
+<!-- TODO screenshot: ![CTkSwitch](images/widgets/ctkswitch/01-main.png) -->
 
 ## Properties
 
@@ -19,4 +19,4 @@ Wraps [`customtkinter.CTkSwitch`](https://customtkinter.tomschimansky.com/docume
 > Exact set comes from the descriptor in `app/widgets/ctk_switch.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkCheckBox]]
+**See also** — [[Widgets]] · [[CTkCheckBox|CTk-Check-Box]] · [CustomTkinter docs](https://customtkinter.tomschimansky.com/documentation/widgets/switch)

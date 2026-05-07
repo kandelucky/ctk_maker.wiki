@@ -2,7 +2,7 @@
 
 > Generate a runnable Python file from your design.
 
-![Export](images/exporting-code/01-main.png)
+<!-- TODO screenshot: ![Export](images/exporting-code/01-main.png) -->
 
 ## Run export
 

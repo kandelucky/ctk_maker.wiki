@@ -2,9 +2,9 @@
 
 > Generic rectangular container. Accepts child widgets.
 
-![CTkFrame](images/widgets/ctkframe/01-main.png)
-
 Wraps [`customtkinter.CTkFrame`](https://customtkinter.tomschimansky.com/documentation/widgets/frame).
+
+<!-- TODO screenshot: ![CTkFrame](images/widgets/ctkframe/01-main.png) -->
 
 ## Properties
 
@@ -20,4 +20,4 @@ For pre-configured layout managers, see [[Vertical Layout]], [[Horizontal Layout
 > Exact set comes from the descriptor in `app/widgets/ctk_frame.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkScrollableFrame]]
+**See also** — [[Widgets]] · [[CTkScrollableFrame|CTk-Scrollable-Frame]] · [CustomTkinter docs](https://customtkinter.tomschimansky.com/documentation/widgets/frame)

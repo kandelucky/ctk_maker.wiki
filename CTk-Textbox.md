@@ -2,9 +2,9 @@
 
 > Multi-line text box with optional scrollbar.
 
-![CTkTextbox](images/widgets/ctktextbox/01-main.png)
-
 Wraps [`customtkinter.CTkTextbox`](https://customtkinter.tomschimansky.com/documentation/widgets/textbox).
+
+<!-- TODO screenshot: ![CTkTextbox](images/widgets/ctktextbox/01-main.png) -->
 
 ## Properties
 
@@ -19,4 +19,4 @@ Wraps [`customtkinter.CTkTextbox`](https://customtkinter.tomschimansky.com/docum
 > Exact set comes from the descriptor in `app/widgets/ctk_textbox.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkEntry]]
+**See also** — [[Widgets]] · [[CTkEntry|CTk-Entry]] · [CustomTkinter docs](https://customtkinter.tomschimansky.com/documentation/widgets/textbox)

@@ -2,9 +2,9 @@
 
 > Container with tabs. Each tab holds its own set of child widgets.
 
-![CTkTabview](images/widgets/ctktabview/01-main.png)
-
 Wraps [`customtkinter.CTkTabview`](https://customtkinter.tomschimansky.com/documentation/widgets/tabview).
+
+<!-- TODO screenshot: ![CTkTabview](images/widgets/ctktabview/01-main.png) -->
 
 ## Properties
 
@@ -20,4 +20,4 @@ Wraps [`customtkinter.CTkTabview`](https://customtkinter.tomschimansky.com/docum
 > Exact set comes from the descriptor in `app/widgets/ctk_tabview.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkFrame]]
+**See also** — [[Widgets]] · [[CTkFrame|CTk-Frame]] · [CustomTkinter docs](https://customtkinter.tomschimansky.com/documentation/widgets/tabview)

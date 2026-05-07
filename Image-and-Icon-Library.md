@@ -2,7 +2,7 @@
 
 > Project-scoped image picker + Lucide icon picker.
 
-![Image library](images/image-and-icon-library/01-main.png)
+<!-- TODO screenshot: ![Image library](images/image-and-icon-library/01-main.png) -->
 
 ## Image picker
 

@@ -2,7 +2,7 @@
 
 > Ring-shaped progress indicator with an optional centered percent readout. Custom widget — not part of CustomTkinter; exported as inlined runtime source.
 
-![CircularProgress](images/widgets/circularprogress/01-main.png)
+<!-- TODO screenshot: ![CircularProgress](images/widgets/circularprogress/01-main.png) -->
 
 ## Properties
 
@@ -35,4 +35,4 @@ The exporter inlines the `CircularProgress` class source into the generated `.py
 > Exact set comes from the descriptor in `app/widgets/circular_progress.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkProgressBar]] · [[CTkSlider]]
+**See also** — [[Widgets]] · [[CTkProgressBar|CTk-Progress-Bar]] · [[CTkSlider|CTk-Slider]]

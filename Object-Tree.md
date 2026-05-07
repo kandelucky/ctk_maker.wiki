@@ -2,7 +2,7 @@
 
 > Hierarchy panel — nesting, drag-to-reparent, sibling reorder.
 
-![Object Tree](images/object-tree/01-main.png)
+<!-- TODO screenshot: ![Object Tree](images/object-tree/01-main.png) -->
 
 ## Selection sync
 

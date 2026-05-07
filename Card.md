@@ -2,9 +2,9 @@
 
 > Decorative container — Rectangle, Rounded, or Circle/Pill. Holds an optional image with 9-point alignment. **Not** a nesting container.
 
-![Card](images/widgets/card/01-main.png)
-
 Wraps [`customtkinter.CTkFrame`](https://customtkinter.tomschimansky.com/documentation/widgets/frame) (renders as a `CTkFrame` on export).
+
+<!-- TODO screenshot: ![Card](images/widgets/card/01-main.png) -->
 
 ## Properties
 
@@ -31,4 +31,4 @@ Card is **not a nesting container** — other widgets cannot be dropped inside. 
 > Exact set comes from the descriptor in `app/widgets/card.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkFrame]] · [[Image]]
+**See also** — [[Widgets]] · [[CTkFrame|CTk-Frame]] · [[Image]]

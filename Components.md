@@ -2,7 +2,7 @@
 
 > Save part of a design — or a whole window — once, then drop it into any project. Components ship with their images, fonts and bound variables baked in.
 
-![Components panel](images/components/01-main.png)
+<!-- TODO screenshot: ![Components panel](images/components/01-main.png) -->
 
 ## Where they live
 

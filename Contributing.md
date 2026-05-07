@@ -2,7 +2,7 @@
 
 > How to contribute code, docs, or feedback to CTkMaker.
 
-![Contributing](images/contributing/01-main.png)
+<!-- TODO screenshot: ![Contributing](images/contributing/01-main.png) -->
 
 ## Setup
 
@@ -15,19 +15,32 @@ python main.py
 
 ## Smoke test before opening a PR
 
-There is no automated test suite. After a change, manually verify:
+Pure-Python tests live under `tests/`. Run with:
 
-> launch the app → open a recent project → drag a widget → change a property → undo → save → export → reopen the exported `.py`.
+```bash
+python -m pytest
+```
 
-If all of that works, the change is probably safe.
+The suite is intentionally Tk-free — canvas, properties panel, and dialog code is not exercised. After a change, verify the following flow manually:
+
+1. Launch the app
+2. Open a recent project
+3. Drag a widget
+4. Change a property
+5. Undo
+6. Save
+7. Export
+8. Reopen the exported `.py`
+
+If both the suite and the smoke test pass, the change is probably safe.
 
 ## Where to contribute
 
-| Topic | How |
-|---|---|
+| Topic                   | How                                                                                                  |
+| ----------------------- | ---------------------------------------------------------------------------------------------------- |
 | Bugs & feature requests | In-app reporter or [Issues](https://github.com/kandelucky/ctk_maker/issues) — see [[Reporting Bugs]] |
-| Docs | Edit pages in this wiki repo |
-| Code | Open a Pull Request against `main` |
+| Docs                    | Edit pages in this wiki repo                                                                         |
+| Code                    | Open a Pull Request against `main`                                                                   |
 
 ---
 **See also** — [[Reporting Bugs]]

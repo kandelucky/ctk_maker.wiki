@@ -2,9 +2,9 @@
 
 > A row of mutually-exclusive buttons — one active at a time.
 
-![CTkSegmentedButton](images/widgets/ctksegmentedbutton/01-main.png)
-
 Wraps [`customtkinter.CTkSegmentedButton`](https://customtkinter.tomschimansky.com/documentation/widgets/segmented_button).
+
+<!-- TODO screenshot: ![CTkSegmentedButton](images/widgets/ctksegmentedbutton/01-main.png) -->
 
 ## Properties
 
@@ -19,4 +19,4 @@ Wraps [`customtkinter.CTkSegmentedButton`](https://customtkinter.tomschimansky.c
 > Exact set comes from the descriptor in `app/widgets/ctk_segmented_button.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkButton]]
+**See also** — [[Widgets]] · [[CTkButton|CTk-Button]] · [CustomTkinter docs](https://customtkinter.tomschimansky.com/documentation/widgets/segmented_button)

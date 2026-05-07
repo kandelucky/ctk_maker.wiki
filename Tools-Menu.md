@@ -2,7 +2,7 @@
 
 > Power-user utilities for inspecting widgets and the underlying CTk library.
 
-![Tools menu](images/tools-menu/01-main.png)
+<!-- TODO screenshot: ![Tools menu](images/tools-menu/01-main.png) -->
 
 ## Inspect CTk Widget
 

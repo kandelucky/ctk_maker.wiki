@@ -2,9 +2,9 @@
 
 > Horizontal or vertical progress bar — determinate or indeterminate.
 
-![CTkProgressBar](images/widgets/ctkprogressbar/01-main.png)
-
 Wraps [`customtkinter.CTkProgressBar`](https://customtkinter.tomschimansky.com/documentation/widgets/progressbar).
+
+<!-- TODO screenshot: ![CTkProgressBar](images/widgets/ctkprogressbar/01-main.png) -->
 
 ## Properties
 
@@ -20,4 +20,4 @@ Wraps [`customtkinter.CTkProgressBar`](https://customtkinter.tomschimansky.com/d
 > Exact set comes from the descriptor in `app/widgets/ctk_progress_bar.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkSlider]]
+**See also** — [[Widgets]] · [[CTkSlider|CTk-Slider]] · [CustomTkinter docs](https://customtkinter.tomschimansky.com/documentation/widgets/progressbar)

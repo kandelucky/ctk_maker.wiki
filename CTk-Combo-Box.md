@@ -2,9 +2,9 @@
 
 > Drop-down list combined with an editable text field.
 
-![CTkComboBox](images/widgets/ctkcombobox/01-main.png)
-
 Wraps [`customtkinter.CTkComboBox`](https://customtkinter.tomschimansky.com/documentation/widgets/combobox).
+
+<!-- TODO screenshot: ![CTkComboBox](images/widgets/ctkcombobox/01-main.png) -->
 
 ## Properties
 
@@ -20,4 +20,4 @@ Wraps [`customtkinter.CTkComboBox`](https://customtkinter.tomschimansky.com/docu
 > Exact set comes from the descriptor in `app/widgets/ctk_combo_box.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkOptionMenu]]
+**See also** — [[Widgets]] · [[CTkOptionMenu|CTk-Option-Menu]] · [CustomTkinter docs](https://customtkinter.tomschimansky.com/documentation/widgets/combobox)

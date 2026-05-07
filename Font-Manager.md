@@ -2,7 +2,7 @@
 
 > Custom font system — import `.ttf`/`.otf`, use system fonts, project-wide cascade.
 
-![Font manager](images/font-manager/01-main.png)
+<!-- TODO screenshot: ![Font manager](images/font-manager/01-main.png) -->
 
 ## Cascade scope
 

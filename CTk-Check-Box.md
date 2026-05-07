@@ -2,9 +2,9 @@
 
 > On/off toggle with a label.
 
-![CTkCheckBox](images/widgets/ctkcheckbox/01-main.png)
-
 Wraps [`customtkinter.CTkCheckBox`](https://customtkinter.tomschimansky.com/documentation/widgets/checkbox).
+
+<!-- TODO screenshot: ![CTkCheckBox](images/widgets/ctkcheckbox/01-main.png) -->
 
 ## Properties
 
@@ -19,4 +19,4 @@ Wraps [`customtkinter.CTkCheckBox`](https://customtkinter.tomschimansky.com/docu
 > Exact set comes from the descriptor in `app/widgets/ctk_check_box.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkSwitch]] · [[CTkRadioButton]]
+**See also** — [[Widgets]] · [[CTkSwitch|CTk-Switch]] · [[CTkRadioButton|CTk-Radio-Button]] · [CustomTkinter docs](https://customtkinter.tomschimansky.com/documentation/widgets/checkbox)

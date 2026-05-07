@@ -2,9 +2,9 @@
 
 > Mutually-exclusive choice button. Group members share a `variable` and have a unique `value`.
 
-![CTkRadioButton](images/widgets/ctkradiobutton/01-main.png)
-
 Wraps [`customtkinter.CTkRadioButton`](https://customtkinter.tomschimansky.com/documentation/widgets/radiobutton).
+
+<!-- TODO screenshot: ![CTkRadioButton](images/widgets/ctkradiobutton/01-main.png) -->
 
 ## Properties
 
@@ -20,4 +20,4 @@ Wraps [`customtkinter.CTkRadioButton`](https://customtkinter.tomschimansky.com/d
 > Exact set comes from the descriptor in `app/widgets/ctk_radio_button.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkCheckBox]] · [[CTkSegmentedButton]]
+**See also** — [[Widgets]] · [[CTkCheckBox|CTk-Check-Box]] · [[CTkSegmentedButton|CTk-Segmented-Button]] · [CustomTkinter docs](https://customtkinter.tomschimansky.com/documentation/widgets/radiobutton)

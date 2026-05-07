@@ -2,9 +2,9 @@
 
 > Container with a built-in scrollbar. Children that exceed the visible area become scrollable.
 
-![CTkScrollableFrame](images/widgets/ctkscrollableframe/01-main.png)
-
 Wraps [`customtkinter.CTkScrollableFrame`](https://customtkinter.tomschimansky.com/documentation/widgets/scrollable_frame).
+
+<!-- TODO screenshot: ![CTkScrollableFrame](images/widgets/ctkscrollableframe/01-main.png) -->
 
 ## Properties
 
@@ -20,4 +20,4 @@ Wraps [`customtkinter.CTkScrollableFrame`](https://customtkinter.tomschimansky.c
 > Exact set comes from the descriptor in `app/widgets/ctk_scrollable_frame.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkFrame]]
+**See also** — [[Widgets]] · [[CTkFrame|CTk-Frame]] · [CustomTkinter docs](https://customtkinter.tomschimansky.com/documentation/widgets/scrollable_frame)

@@ -2,7 +2,7 @@
 
 > Launch any local `.py` as a subprocess to visually preview its UI — without importing it into the project.
 
-![Run script](images/run-python-script/01-main.png)
+<!-- TODO screenshot: ![Run script](images/run-python-script/01-main.png) -->
 
 ## Launch
 

@@ -2,7 +2,7 @@
 
 > Single-select, multi-select, and rubber-band selection.
 
-![Selection](images/selection/01-main.png)
+<!-- TODO screenshot: ![Selection](images/selection/01-main.png) -->
 
 ## Gestures
 

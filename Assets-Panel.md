@@ -2,7 +2,7 @@
 
 > Project file tree — images, fonts, scripts, text. Docked tab + floating window (`F10`).
 
-![Assets panel](images/assets-panel/01-main.png)
+<!-- TODO screenshot: ![Assets panel](images/assets-panel/01-main.png) -->
 
 ## Folder structure
 

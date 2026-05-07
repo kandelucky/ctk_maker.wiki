@@ -11,11 +11,17 @@
 
 **🔗 [[Variables]]**
 
+**🪪 [[Object References|Object-References]]**
+
 **⚡ [[Event Handlers|Event-Handlers]]**
 
 **📦 [[Components]]**
 
+**📂 [[Forms and Documents|Forms-and-Documents]]**
+
 **🪟 [[Window Properties|Window-Properties]]**
+
+**▶ [[Preview]]**
 
 **🛠 Develop**
 

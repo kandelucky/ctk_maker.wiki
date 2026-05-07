@@ -2,9 +2,9 @@
 
 > Tie sibling widgets together so the editor treats them as one unit, while the exported Python stays flat.
 
-![Grouping](images/grouping/01-main.png)
-
 A group is logical metadata — no extra Frame is added, no nesting changes. The generated code is identical to ungrouped widgets.
+
+<!-- TODO screenshot: ![Grouping](images/grouping/01-main.png) -->
 
 ## Group / Ungroup
 

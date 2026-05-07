@@ -2,7 +2,7 @@
 
 > Bind widget events (click, change, key press…) to Python methods. Each window owns its own behavior file; CTkMaker writes the stub, you write the body.
 
-![Event Handlers](images/event-handlers/01-main.png)
+<!-- TODO screenshot: ![Event Handlers](images/event-handlers/01-main.png) -->
 
 ## Behavior file per window
 
@@ -24,7 +24,18 @@ Two paths — both end up at the same place.
 Cascade lists every event the widget supports (`command`, `<Return>`, `<FocusOut>`, …). Pick one → CTkMaker generates a method name, appends a stub, and opens your editor at the new line.
 
 **Properties panel → Events group**
-The Events group sits right after Colors. The header shows `[+]` to add an action; bound rows show the method name + docstring and an `[✕]` to unbind.
+The Events group lands at the end of the widget's schema. The header shows `[+]` to add an action; bound rows show the method name + docstring and an `[✕]` to unbind. Hover any event header to see a one-line description of when it fires plus any caveat.
+
+## Default vs Advanced
+
+Widgets with many bind events (CTkLabel for example) split their event list:
+
+- **Default** — the small set of events you usually want (click, hover, value change).
+- **Advanced** — collapsible sub-group for rare events, high-frequency events, or events with a precondition. CTkMaker tags these with a warning so you don't bind them by accident:
+    - `<Motion>`, `<Configure>` — fire at 60+ Hz; keep the handler cheap.
+    - `<FocusIn>`, `<FocusOut>`, `<KeyPress>`, `<KeyRelease>` — require `takefocus=True` on the widget; nothing fires otherwise.
+
+The same partition shows up in the canvas right-click cascade as a nested **Advanced ▸** submenu.
 
 | Action | How |
 |---|---|
@@ -66,7 +77,7 @@ Action delete works the same: a confirmation dialog (Cancel / Open in editor / D
 
 ## Preview & export
 
-`F5` runs the project in a separate console window so any `print()` from your handler stays visible alongside the UI.
+`Ctrl+R` (Preview) runs the project in a separate console window so any `print()` from your handler stays visible alongside the UI.
 
 On export, every window with handlers gets:
 

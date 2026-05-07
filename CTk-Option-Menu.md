@@ -2,9 +2,9 @@
 
 > Drop-down list (non-editable). Like ComboBox without the text field.
 
-![CTkOptionMenu](images/widgets/ctkoptionmenu/01-main.png)
-
 Wraps [`customtkinter.CTkOptionMenu`](https://customtkinter.tomschimansky.com/documentation/widgets/optionmenu).
+
+<!-- TODO screenshot: ![CTkOptionMenu](images/widgets/ctkoptionmenu/01-main.png) -->
 
 ## Properties
 
@@ -20,4 +20,4 @@ Wraps [`customtkinter.CTkOptionMenu`](https://customtkinter.tomschimansky.com/do
 > Exact set comes from the descriptor in `app/widgets/ctk_option_menu.py`.
 
 ---
-**See also** — [[Widgets]] · [[CTkComboBox]]
+**See also** — [[Widgets]] · [[CTkComboBox|CTk-Combo-Box]] · [CustomTkinter docs](https://customtkinter.tomschimansky.com/documentation/widgets/optionmenu)

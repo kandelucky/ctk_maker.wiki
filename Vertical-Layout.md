@@ -2,9 +2,9 @@
 
 > A `CTkFrame` palette preset with `layout_type = vbox`. Children are stacked vertically and the frame manages their geometry.
 
-![Vertical layout](images/vertical-layout/01-main.png)
-
 Wraps [`customtkinter.CTkFrame`](https://customtkinter.tomschimansky.com/documentation/widgets/frame).
+
+<!-- TODO screenshot: ![Vertical layout](images/vertical-layout/01-main.png) -->
 
 ## Properties
 
@@ -20,4 +20,4 @@ Per-child hints (set on each member): `stretch` (`fixed` / `fill` / `grow`).
 > Exact set comes from the descriptor in `app/widgets/ctk_frame.py`.
 
 ---
-**See also** — [[CTkFrame]] · [[Horizontal Layout]] · [[Grid Layout]]
+**See also** — [[CTkFrame|CTk-Frame]] · [[Horizontal Layout]] · [[Grid Layout]]

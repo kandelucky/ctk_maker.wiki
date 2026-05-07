@@ -2,7 +2,7 @@
 
 > Visual undo/redo with time-travel. Docked tab + floating window (`F9`).
 
-![History panel](images/history-panel/01-main.png)
+<!-- TODO screenshot: ![History panel](images/history-panel/01-main.png) -->
 
 ## Current state
 
