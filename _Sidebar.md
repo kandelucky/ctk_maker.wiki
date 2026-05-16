@@ -23,6 +23,8 @@
 
 **▶ [[Preview]]**
 
+**🖥 [[Console]]**
+
 **🛠 Develop**
 
 - [[Contributing]]

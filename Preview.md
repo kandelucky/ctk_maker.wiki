@@ -29,11 +29,17 @@ Both buttons are **draggable** — pick them up and place them wherever they don
 
 ## Console output
 
-Preview launches in a separate console window, so any `print()` from your [[Event Handlers|behavior file]] stays visible alongside the UI. Crashes pause the console with `Press Enter to close…` so the traceback never disappears.
+Where preview `print()` and `logging.*` end up depends on **[[Settings]] → Preview console mode**:
+
+| Mode | Behavior |
+|---|---|
+| **In-app** *(recommended)* | Output streams into the [[Console]] panel — color-coded, filterable, searchable |
+| **Windows console** | Separate `cmd` window with live output; crashes pause on `Press Enter to close…` |
+| **Off** | Output discarded; preview spawns silently |
 
 ## Bare preview
 
-The orange ring, floating tools and console can all be turned off in **[[Settings]] → Preview** when you want a clean preview window with nothing extra. With the console off, traceback pause-on-error is bypassed too.
+The orange ring and floating tools can be turned off in **[[Settings]] → Preview** when you want a clean preview window. Pair with **Preview console mode = Off** for a fully silent run.
 
 ## Closing
 

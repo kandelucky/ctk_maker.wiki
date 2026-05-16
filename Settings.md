@@ -32,14 +32,20 @@ The dropdown auto-flips to Custom if you hand-edit the command. VS Code is the r
 
 ## Preview tab
 
-Two toggles control how the [[Preview]] window looks. Both default **on**, so existing behavior is unchanged.
+Controls how the [[Preview]] window looks and where preview output goes.
 
-| Toggle | On (default) | Off |
+| Setting | Options | Effect |
 |---|---|---|
-| Show preview tools | Orange ring around the window, `🟠 PREVIEW —` title prefix, floating Save (`F12`) / Copy (`F11`) buttons | Bare window — no ring, no title prefix, no buttons |
-| Show preview console | Separate console window with live `print()` output and pause-on-error tracebacks | No console; preview spawns silently with `CREATE_NO_WINDOW` |
+| Show preview tools | On *(default)* / Off | On: orange ring, `🟠 PREVIEW —` title prefix, floating Save (`F12`) / Copy (`F11`) buttons. Off: bare window — no ring, no title prefix, no buttons. |
+| Preview console mode | **In-app** *(recommended)* / Windows console / Off | Where `print()`, `logging.*`, and crash tracebacks go — see [[Console]] for details. |
 
-Turn either off when you want a clean preview to record or screenshot. Note that with the console off, the pause-on-error wrapper is bypassed too — crashes close the window without leaving a traceback.
+| Console mode | What you get |
+|---|---|
+| **In-app** | Output streams into the [[Console]] panel — color-coded, filterable, searchable |
+| **Windows console** | Separate `cmd` window with live output; crashes pause on `Press Enter to close…` |
+| **Off** | Output discarded; preview spawns silently |
+
+Turn the tools toggle off for clean screenshots; pair with **console mode = Off** for a fully silent run.
 
 ---
 **See also** — [[Projects]] · [[Interface Overview]] · [[Preview]]
