@@ -78,6 +78,7 @@
 
 | Action | Shortcut |
 |---|---|
+| Scripts window | `F6` |
 | Object Tree window | `F8` |
 | History window | `F9` |
 | Assets window | `F10` |

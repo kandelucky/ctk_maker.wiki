@@ -15,6 +15,8 @@
 
 **⚡ [[Event Handlers|Event-Handlers]]**
 
+**`{}` [[Scripts Panel|Scripts-Panel]]**
+
 **📦 [[Components]]**
 
 **📂 [[Windows and Dialogs|Windows-and-Dialogs]]**

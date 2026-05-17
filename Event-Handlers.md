@@ -16,6 +16,8 @@ Inside is one class — `<WindowSlug>Page` — with a `setup(self, window)` meth
 
 The file is created lazily on the first handler attach (or eagerly when a new window is added).
 
+> Need shared helpers across the windows on a page? Add a [[library script|Scripts-Panel]] (`helpers.py`, `api.py`, sub-packages) alongside the behavior files and import it via `from . import helpers`.
+
 ## Bind a handler
 
 Two paths — both end up at the same place.
@@ -91,4 +93,4 @@ self._behavior.setup(self)
 …and each event becomes a `command=self._behavior.method_name` (or a `bind(...)` call after `__init__`).
 
 ---
-**See also** — [[Properties Panel]] · [[Variables]] · [[Settings]] · [[Exporting Code]]
+**See also** — [[Properties Panel]] · [[Variables]] · [[Scripts Panel|Scripts-Panel]] · [[Settings]] · [[Exporting Code]]

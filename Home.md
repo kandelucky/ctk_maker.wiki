@@ -48,7 +48,7 @@ Hand-coding a UI is slow and tedious. The builder handles the boilerplate, while
 - **[[Getting-Started]]** — install and first run
 - **[[User-Guide]]** — interface, workspace, properties, export
 - **[[Widgets]]** — per-widget property reference, layouts, and custom widgets
-- **[[Variables]]** · **[[Object-References]]** · **[[Event Handlers|Event-Handlers]]** — visual scripting
+- **[[Variables]]** · **[[Object-References]]** · **[[Event Handlers|Event-Handlers]]** · **[[Scripts Panel|Scripts-Panel]]** — visual scripting
 - **[[Components]]** — save and reuse widget bundles across projects
 - **[[Keyboard-Shortcuts]]** — full cheat sheet
 - **[[Reporting Bugs|Reporting-Bugs]]** — submit a bug or feature request

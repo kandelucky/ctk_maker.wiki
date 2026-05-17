@@ -37,7 +37,7 @@ Each event becomes either:
 - `command=self._behavior.method_name` (single action) or `command=lambda: (self._behavior.m1(), self._behavior.m2())` (multi-action chain) — for `command=` events
 - `widget.bind(seq, self._behavior.method_name, add="+")` — for bind-style events (`<Return>`, `<FocusOut>`, …)
 
-The `assets/scripts/` folder is copied next to the output `.py` (or zipped with it).
+The `assets/scripts/` folder is copied next to the output `.py` (or zipped with it) — this includes both the per-window behavior files and any [[library scripts|Scripts-Panel]] (`helpers.py`, sub-packages, etc.) that behavior files import.
 
 ## Options
 

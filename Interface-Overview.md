@@ -16,6 +16,7 @@
 | Properties (right) | Editor for the selected widget |
 | Object Tree | Hierarchy panel (docked or `F8` floating) |
 | History | Undo/redo timeline (docked or `F9` floating) |
+| Scripts | Per-page library scripts panel (`F6` or workspace strip **Scripts** button) — see [[Scripts Panel|Scripts-Panel]] |
 | Status bar | Selection info, zoom level, autosave indicator |
 
 ---
