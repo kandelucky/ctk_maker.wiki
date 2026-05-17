@@ -7,6 +7,7 @@ The palette groups widgets by role. Order and grouping match the Widget Box pane
 ## Display
 
 - [[CTkLabel|CTk-Label]]
+- [[CTkRichLabel|CTk-Rich-Label]]
 - [[Image]]
 - [[Card]]
 
