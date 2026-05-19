@@ -40,8 +40,15 @@ The four ingredients in one window. The visual layer holds two Entries (`usernam
 The behavior file at `assets/scripts/login/login.py`:
 
 ```python
+from __future__ import annotations
+from typing import Generic, TypeVar, TYPE_CHECKING
+
 from . import helpers                      # Library script
-from typing import Generic, TypeVar
+
+if TYPE_CHECKING:
+    import customtkinter as ctk
+    import tkinter as tk
+
 T = TypeVar("T")
 class ref(Generic[T]): ...
 
@@ -52,11 +59,11 @@ class LoginPage:
     status_label:   ref["CTkLabel"] = ref()
     forgot_dialog:  ref["ForgotPasswordDialog"] = ref()  # global ref
 
-    def setup(self, window):
+    def setup(self, window: "ctk.CTk | ctk.CTkToplevel") -> None:
         self.window = window                # gives access to variables on the host class
 
     # Event Handler — bound to submit_btn.command
-    def on_submit(self):
+    def on_submit(self) -> None:
         u = self.username_entry.get()
         if not helpers.validate_email(u):   # Library function call
             self.status_label.configure(text="Invalid email")
@@ -67,9 +74,11 @@ class LoginPage:
         self.window.var_signed_in.set(True) # Variable write — propagates everywhere bound
 
     # Event Handler — bound to "Forgot password?" link's <Button-1>
-    def on_forgot_click(self, event):
+    def on_forgot_click(self, event: "tk.Event | None" = None) -> None:
         self.forgot_dialog(self.window)     # instantiate the dialog via global ref
 ```
+
+The scaffold generates the typed signatures, `from __future__ import annotations`, and the `TYPE_CHECKING` block for you — those lines are not hand-written either.
 
 Notice each ingredient pulling its weight:
 
@@ -122,6 +131,20 @@ class MainWindow(ctk.CTk):
 ```
 
 The behavior file imports cleanly. There is no glue code on your side. Everything you set up visually surfaces in the generated `.py` exactly where you'd expect a hand-written app to put it.
+
+## IDE-friendly scaffold
+
+New projects ship with three files at the project root:
+
+| File | Why |
+|---|---|
+| `requirements.txt` | Pins `customtkinter` so a fresh `.venv` + `pip install -r` reproduces the runtime. |
+| `pyrightconfig.json` | Points `extraPaths` at the live `customtkinter` install so Pyright / Pylance resolve `ctk.CTk` and `tk.Event` annotations in your behavior files the moment you open them — no `.venv` setup required for type checking alone. |
+| `.gitignore` | Common Python ignores (`__pycache__/`, `.venv/`, …). |
+
+Existing projects created before v1.41.4 get the same three files auto-written on first open — idempotent, so any customisations you've added are preserved.
+
+The point: the moment you open a behavior file in VS Code, Pylance shows green annotations for the typed signatures in the scaffold. Your hand-written logic sits inside a file the IDE already understands.
 
 ## Where to go next
 
