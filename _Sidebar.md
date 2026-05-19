@@ -9,13 +9,12 @@
 
 **🧩 [[Widgets]]**
 
-**🔗 [[Variables]]**
+**🧠 [[How Programming Works|How-Programming-Works]]**
 
-**🪪 [[Object References|Object-References]]**
-
-**⚡ [[Event Handlers|Event-Handlers]]**
-
-**`{}` [[Scripts Panel|Scripts-Panel]]**
+- [[Variables]]
+- [[Object References|Object-References]]
+- [[Event Handlers|Event-Handlers]]
+- [[Scripts Panel|Scripts-Panel]]
 
 **📦 [[Components]]**
 

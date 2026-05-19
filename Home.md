@@ -17,19 +17,20 @@ Projects are organized into four distinct levels:
 ### The Two-Layer Model
 
 This is the core philosophy of the software. The app is divided into two parts connected by **widget names**:
-*   **Visual Layer (Builder):** Where you define the look (layout, colors, sizes).
-*   **Behavior Layer (.py file):** Where you hand-code the logic (click handlers, animations).
+*   **Visual Layer (Builder):** Where you define the look, the widget tree, variables, event bindings, and object references.
+*   **Behavior Layer (.py file):** Where you hand-code the logic (click handlers, validation, navigation between windows).
 
 ### Logic and Programming
 
 *   **Visual Scripting:** You can define **Events** directly in the builder, and the program automatically generates function "stubs" in a separate file.
-*   **Widget Access:** You can reference any element in your code by its name (e.g., `w.btn_save`), eliminating the need for manual lookups.
+*   **Widget Access:** You can reference any element in your code by its name (e.g., `self.btn_save`), eliminating the need for manual lookups.
+*   **Library Scripts:** Drop shared helpers (`helpers.py`, `services/auth.py`, …) into `assets/scripts/<page>/` and import them from any behavior file in the same page; events can also call a library function directly via the target picker.
 *   **Clean Python:** Logic is written in a standard `.py` file, giving you full freedom to use `if` statements, `def`, loops, and any external libraries.
 *   **Flexible Editing:** Switch to your favorite editor (VS Code, Notepad++, IDLE) with a single click to find your ready-to-use code.
 
 ### Core Functionality
 
-*   **Widget Variety:** A palette of 21 widget types is available (Button, Card, Progress Bar, Tab View, and more).
+*   **Widget Variety:** A palette of 22 widget types is available (Button, Card, Progress Bar, Tab View, and more).
 *   **Variables and Bindings:** Create global or local variables and bind them to widget properties with one click.
 *   **Component Library:** Save any custom-built element as a `.ctkcomp` component to reuse in other projects or share on the **Community Hub**.
 *   **Comment System:** Every widget has a description field that can be used for:
@@ -48,7 +49,8 @@ Hand-coding a UI is slow and tedious. The builder handles the boilerplate, while
 - **[[Getting-Started]]** — install and first run
 - **[[User-Guide]]** — interface, workspace, properties, export
 - **[[Widgets]]** — per-widget property reference, layouts, and custom widgets
-- **[[Variables]]** · **[[Object-References]]** · **[[Event Handlers|Event-Handlers]]** · **[[Scripts Panel|Scripts-Panel]]** — visual scripting
+- **[[How Programming Works|How-Programming-Works]]** — the single map of how the visual layer wires into Python
+- **[[Variables]]** · **[[Object-References]]** · **[[Event Handlers|Event-Handlers]]** · **[[Scripts Panel|Scripts-Panel]]** — visual scripting, each piece in depth
 - **[[Components]]** — save and reuse widget bundles across projects
 - **[[Keyboard-Shortcuts]]** — full cheat sheet
 - **[[Reporting Bugs|Reporting-Bugs]]** — submit a bug or feature request

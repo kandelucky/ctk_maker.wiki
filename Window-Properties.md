@@ -19,7 +19,7 @@ Right-click the empty canvas → **Window/Dialog Properties** (last entry, label
 | Main Colors      | `fg_color`                                                       |
 | Marker           | `accent_color`                                                   |
 
-> Description, Local Variables and Object References surface as their own groups (see below) — they're not part of the property schema.
+> Description, Local Variables, Object References and Attached Scripts surface as their own groups (see below) — they're not part of the property schema.
 
 ## Behaviour
 
@@ -60,11 +60,52 @@ A free-form note about the form. The exporter writes it as a comment above the g
 
 ## Local Variables group
 
-A read-only group surfaces every [[Variables|local variable]] declared on the form. Right-click → **Open Variables window…** jumps to the right tab and selects the entry.
+A read-only group surfaces every [[Variables|local variable]] declared on the form. Each row gets a dim **3-letter chip** next to the name showing the variable's type:
+
+| Chip | Type |
+|---|---|
+| `col` | color (also renders a real-hue swatch next to the hex value) |
+| `str` | string |
+| `int` | integer |
+| `flt` | float |
+| `bol` | boolean |
+
+Right-click → **Open Variables window…** jumps to the right tab and selects the entry.
 
 ## Object References group
 
-A read-only group surfaces every [[Object References|Object-References]] **local** ref declared on the form (per-widget refs). The Window/Dialog itself can also register as a project-wide **global** ref via the **Window-Global Reference** toggle. See the dedicated page for the full picture.
+A **flat** read-only group surfaces every [[Object References|Object-References]] visible from this window — both the form's local widget refs and every project-level **global** ref pointing at any window in the project.
+
+Each row gets a **3-letter type chip** next to the ref name so you can scan at a glance:
+
+| Chip | Target |
+|---|---|
+| `Win` | Main Window |
+| `Dlg` | Dialog (Toplevel) |
+| `Btn` | CTkButton |
+| `Lbl` | CTkLabel |
+| `Ent` | CTkEntry |
+| `Frm` | CTkFrame |
+| … | one chip per widget type |
+
+| Interaction | Effect |
+|---|---|
+| **Double-click a `Win` / `Dlg` row** | Switches the canvas to that document — useful for jumping to the target of a global ref. |
+| **Right-click → Open** | Same as double-click. |
+| **Right-click → Open Variables window…** | Jumps to the Object References tab and selects the ref. |
+
+The current window's own global ref entry does **not** appear in this list — the **Window-Global Reference** toggle row at the top of the panel already surfaces it.
+
+## Attached Scripts group
+
+A read-only group lists every [[library script|Scripts-Panel]] **attached** to this window. Attaching makes the module available to the window's [[Event Handlers|Event-Handlers]] picker under the **Library** category, and triggers a matching `from . import <module>` on export.
+
+| Button | Action |
+|---|---|
+| `+` (group header) | Opens the [[Scripts Panel|Scripts-Panel]] so you can pick the module and toggle its Attached cell on for this window. |
+| `×` (per row) | Detaches the module from this window. The file stays on disk — only the window's `attached_scripts` list loses the entry. |
+
+Detach is path-as-identity: every event binding on this window that referenced a function in the detached module becomes a missing-target warning and needs re-picking.
 
 ---
-**See also** — [[Windows and Dialogs|Windows-and-Dialogs]] · [[Variables]] · [[Object References|Object-References]] · [[Canvas Workspace]]
+**See also** — [[Windows and Dialogs|Windows-and-Dialogs]] · [[Variables]] · [[Object References|Object-References]] · [[Scripts Panel|Scripts-Panel]] · [[Event Handlers|Event-Handlers]] · [[Canvas Workspace]]

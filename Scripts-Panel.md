@@ -19,16 +19,24 @@ The panel is scoped to the **active page**. Switching pages refreshes the list. 
 | Kind | Visual | Origin | Actions |
 |---|---|---|---|
 | **Behavior file** | Orange color + `(window)` suffix | Auto-created when you add a window | Open in editor only — rename / delete go through the window chrome |
-| **Library script** | Default color | You add it from the panel toolbar | Open in editor, Rename, Delete |
-| **Sub-folder** | Light blue | Created from the [[Assets Panel|Assets-Panel]] | Read-only here — manage folders in the Assets panel |
+| **Library script** | Default color | You add it from the panel toolbar | Open in editor, Rename, Delete, Drag into folders |
+| **Sub-folder** | Light blue | Created from this panel (or the [[Assets Panel\|Assets-Panel]]) | Drag files into it, drag the folder itself between parents |
+
+The panel has two columns:
+
+| Column | What it shows |
+|---|---|
+| **Name** (tree) | The file / folder structure |
+| **Attached to** | For library scripts: the comma-separated list of windows that have this module attached (see *Attached column* below). For behavior files: the window name. Empty for folders and un-attached library scripts. |
 
 ## Toolbar
 
 | Element | Action |
 |---|---|
 | **+ Add script** | Prompt for a name (`helpers.py`, `services/auth.py`, …). Creates the file plus any missing parent folders + `__init__.py` chain. |
+| **+ Add folder** | Prompt for a folder name. Creates the sub-folder with an empty `__init__.py` so library imports resolve. |
 
-The panel auto-refreshes whenever it regains focus, so files you create, rename, or delete in an external editor (VS Code, Notepad++, file explorer, …) appear as soon as you click back into CTkMaker. No manual refresh button.
+The panel auto-refreshes whenever it regains focus, so files you create, rename, or delete in an external editor (VS Code, Notepad++, file explorer, …) appear as soon as you click back into CTkMaker. No manual refresh button. It also auto-refreshes on attach / detach via the `document_attached_scripts_changed` event so the Attached column stays in sync.
 
 ## Right-click on a row
 
@@ -36,11 +44,36 @@ The panel auto-refreshes whenever it regains focus, so files you create, rename,
 |---|---|
 | Library script | Open in editor • Rename… • Delete |
 | Behavior file | Open in editor only |
-| Sub-folder | *(no menu — manage in Assets)* |
+| Sub-folder | Rename… • Delete (drops to recycle bin, including contents) |
 
 Double-click or Enter — opens in your configured editor ([[Settings]] → Editor). Same chain as [[Event Handlers]] uses: VS Code → Notepad++ → IDLE fallback.
 
 Delete sends the file to the OS recycle bin (Send2Trash) — recoverable.
+
+## Attached column
+
+A library script becomes **attached** to a window when you mark it as available to that window's [[Event Handlers|Event-Handlers]]. Only attached modules show up in the event target picker's *Library* category, and only attached modules export with a matching `from . import <module>` line.
+
+Two ways to attach / detach:
+
+| How | Where |
+|---|---|
+| **Click the Attached cell** on a library row | Opens a window picker — toggle each window on or off, multiple allowed. |
+| **Drag a script onto a window row** (when shown via the Window's Properties panel Attached Scripts group) | Attaches that one script to that one window. |
+
+A library script with zero attachments is still importable by hand-edited code, but the event picker won't list it. Behavior files have no Attached cell — they're always paired with their single window.
+
+## Drag and drop
+
+Library scripts and sub-folders are draggable inside the tree:
+
+- **Script → folder** — moves the file into that folder. Path-as-identity rule applies: every event binding that pointed at the script's old path is invalidated and needs re-picking. The Attached column also clears, because the old `rel_path` reference no longer matches.
+- **Folder → folder** — moves the whole sub-package. Same path-as-identity caveat for every script inside it.
+- **Drag onto empty area or root** — moves to the page-root.
+
+A green highlight on the drop-target row confirms where the release will land. Drag is opt-in past a 5-pixel threshold so accidental clicks don't trigger moves.
+
+Behavior files are *not* draggable — they're locked to the per-window slug. Rename the window if you need to rename the file.
 
 ## Library scripts
 

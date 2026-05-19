@@ -23,10 +23,38 @@ The file is created lazily on the first handler attach (or eagerly when a new wi
 Two paths — both end up at the same place.
 
 **Canvas right-click → Add handler ▸**
-Cascade lists every event the widget supports (`command`, `<Return>`, `<FocusOut>`, …). Pick one → CTkMaker generates a method name, appends a stub, and opens your editor at the new line.
+Cascade lists every event the widget supports (`command`, `<Return>`, `<FocusOut>`, …). Pick one → CTkMaker adds an empty target row that you fill in from the Properties panel.
 
 **Properties panel → Events group**
-The Events group lands at the end of the widget's schema. The header shows `[+]` to add an action; bound rows show the method name + docstring and an `[✕]` to unbind. Hover any event header to see a one-line description of when it fires plus any caveat.
+The Events group lands at the end of the widget's schema. Each event has its own outer `[+]` button that adds an **Add target** placeholder row. Hover any event header to see a one-line description of when it fires plus any caveat.
+
+## Unity-style row layout
+
+Each handler renders as a parent row with two indented children:
+
+```
+▾  Page Script · on_submit                      [×]
+   ├─ Function   on_submit                  [pick]
+   └─ event      (positional Tk arg)
+```
+
+- **Parent row** — shows the **target prefix** (`Page Script`, `Object Reference`, `Library`) and the resolved method or function name. `[×]` unbinds (no file mutation).
+- **Function row** — `[pick]` opens a method-picker filtered to **public + signature-compatible** methods only. Private (`_`-prefixed) and async functions are hidden; `command` events list zero-arg methods, `bind` events list methods that accept one positional argument.
+- **Parameter rows** — appear when the target is a Library function with extra positional args. Tab / Enter commits an inline-edited value.
+
+The inner `[+]` on the parent row opens the **flat target picker** — see *Target types* below.
+
+## Target types
+
+The flat target picker lists three categories in one menu:
+
+| Target | What it calls | Export shape |
+|---|---|---|
+| **Page Script** | A method on the window's own behavior class (the `.py` next to the window). The default — pick a method or type a new name to generate a stub. | `command=self._behavior.on_submit` |
+| **Object Reference** | A method on a widget reached through a local [[Object References\|Object-References]] slot. Useful for "click button A → focus entry B" without writing a wrapper method. | `command=lambda: self._behavior.username_entry.focus_set()` |
+| **Library function** | A top-level function in a [[library script\|Scripts-Panel]] **attached** to the window (Properties panel → Attached Scripts group, or Scripts panel attached-column DnD). Picker only lists modules attached to *this* window. | `command=lambda: helpers.save_log()` with a matching `from . import helpers` auto-emitted at the top of the file |
+
+Path-as-identity rule — when you rename a library `.py` or move it between folders, every event binding pointing at it invalidates the same way as a renamed method. Re-pick the target after the move.
 
 ## Default vs Advanced
 
@@ -41,10 +69,12 @@ The same partition shows up in the canvas right-click cascade as a nested **Adva
 
 | Action | How |
 |---|---|
-| Add | `[+]` on event header, or right-click → **Add action** |
-| Open in editor | Double-click row, `F7`, or right-click → **Open in editor** |
-| Reorder | Right-click row → **Move up / Move down** |
-| Unbind | `[✕]` on row, or right-click → **Unbind** |
+| Add target row | Outer `[+]` on event header, or right-click → **Add action** |
+| Pick target | Inner `[+]` on the parent row → flat target picker (Page Script / Object Reference / Library) |
+| Pick function | `[pick]` button on the Function row → method picker filtered by visibility + signature |
+| Open in editor | Double-click parent row, `F7`, or right-click → **Open in editor** (Page Script + Library only) |
+| Reorder | Right-click parent row → **Move up / Move down** |
+| Unbind | `[×]` on parent row, or right-click → **Unbind**. No file mutation — the method stays in the `.py`. |
 
 ## Multiple actions per event
 
