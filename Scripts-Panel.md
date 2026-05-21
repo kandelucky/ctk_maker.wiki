@@ -33,8 +33,8 @@ The panel has two columns:
 
 | Element | Action |
 |---|---|
-| **+ Add script** | Prompt for a name (`helpers.py`, `services/auth.py`, …). Creates the file plus any missing parent folders + `__init__.py` chain. |
-| **+ Add folder** | Prompt for a folder name. Creates the sub-folder with an empty `__init__.py` so library imports resolve. |
+| **+ Add script** | Prompt for a name (`helpers.py`, `services/auth.py`, …). Creates the file plus any missing parent folders. |
+| **+ Add folder** | Prompt for a folder name. Creates the sub-folder. |
 
 The panel auto-refreshes whenever it regains focus, so files you create, rename, or delete in an external editor (VS Code, Notepad++, file explorer, …) appear as soon as you click back into CTkMaker. No manual refresh button. It also auto-refreshes on attach / detach via the `document_attached_scripts_changed` event so the Attached column stays in sync.
 
@@ -87,7 +87,6 @@ A **library script** is any `.py` file in the page's scripts folder whose name d
 ├── helpers.py         Library script — manual
 ├── api.py             Library script — manual
 └── services/
-    ├── __init__.py
     └── auth.py        Library script in a sub-package
 ```
 
@@ -105,7 +104,7 @@ class LoginPage:
             auth.sign_in(...)
 ```
 
-Survives export — when you export the page, the whole `assets/scripts/<page>/` folder is copied next to the output `.py`, so the same relative import resolves at runtime.
+Survives export — when you export the page, the whole `assets/scripts/<page>/` folder is copied next to the output `.py`, so the same relative import resolves at runtime. Package `__init__.py` markers are added automatically in the exported build, so you don't keep any plumbing files in your own scripts folder.
 
 ### Why page-scoped?
 
