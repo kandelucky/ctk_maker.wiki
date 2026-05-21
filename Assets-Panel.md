@@ -14,7 +14,7 @@ Add an **Image**, **Font**, **Folder**, **Text file**, **Python script**, or **L
 
 ## Right-click
 
-Reveal in Explorer, Open With, Reimport, Rename, Delete. Drag rows to move between folders.
+Open, Show in Explorer, Reimport, Rename, Remove. Drag rows to move between folders.
 
 ---
 **See also** — [[Font Manager]] · [[Image and Icon Library]] · [[Projects]]
