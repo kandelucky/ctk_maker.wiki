@@ -21,7 +21,7 @@
 
 - [[Properties-Panel]] — schema-driven editors
 - [[Variables]] — project-level shared values + property bindings
-- [[Object-References]] — typed widget pointers for behaviour code
+- [[How Programming Works|How-Programming-Works]] — CTkScript classes, events, script variables
 - [[Assets-Panel]] — project file tree
 - [[Font-Manager]] — custom fonts, project cascade
 - [[Image-and-Icon-Library]] — image picker + Lucide icons
@@ -30,7 +30,8 @@
 
 - [[History-Panel]] — undo/redo, time-travel
 - [[Clipboard]] — copy, paste, duplicate
-- [[Tools-Menu]] — Inspect CTk Widget
+- [[Console]] — preview + editor log output (`F12`)
+- [[Tools-Menu]] — Inspect CTk Widget, Transitions Demo, Color Palette
 - [[Settings]] — preferences and dismissed warnings
 - [[Keyboard-Shortcuts]] — full cheat sheet
 

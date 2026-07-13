@@ -12,12 +12,14 @@ Groups appear in the panel in **Content → Layout → Visual → Behavior** ord
 
 | Group | Properties |
 |---|---|
-| Text | `text`, `font`, alignment, `text_color`, `text_color_disabled` |
+| Text | `text`, `font`, alignment, `text_color` |
 | Icon | `image`, size, tint, `compound`, preserve aspect |
 | Geometry | `x`, `y`, `width`, `height` |
 | Rectangle | `corner_radius`, `border_width`, `border_color` |
-| Main Colors | `fg_color`, `hover_color` |
-| Button Interaction | `state`, hover effect, `command` |
+| Color States | `normal_color`, `hover_tint`, `pressed_tint`, `disabled_tint`, `disabled_fade` |
+| Button Interaction | `button_enabled`, hover effect |
+
+There is no `command` property — click actions are bound in the **Events** group instead. See [[Event Handlers|Event-Handlers]].
 
 > Exact set comes from the descriptor in `app/widgets/ctk_button.py`.
 

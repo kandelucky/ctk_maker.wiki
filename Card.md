@@ -13,7 +13,7 @@ Wraps [`customtkinter.CTkFrame`](https://customtkinter.tomschimansky.com/documen
 | Geometry | `x`, `y`, `width`, `height` |
 | Shape | `type` (Rectangle / Rounded / Circle/Pill), `corner_radius` |
 | Border | toggle, `border_width`, `border_color` |
-| Fill | `fg_color` (default `#3f5c8a`) |
+| Fill | `fg_color` (default `#a2a2a2`) |
 | Image | source (file or Lucide), 9-point alignment, padding from edges |
 
 ## Shape rules

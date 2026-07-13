@@ -1,6 +1,6 @@
 # CTkProgressBar
 
-> Horizontal or vertical progress bar — determinate or indeterminate.
+> Horizontal or vertical progress bar.
 
 Wraps [`customtkinter.CTkProgressBar`](https://customtkinter.tomschimansky.com/documentation/widgets/progressbar).
 
@@ -12,7 +12,7 @@ Groups appear in the panel in **Content → Layout → Visual** order.
 
 | Group | Properties |
 |---|---|
-| Progress | orientation (`horizontal` / `vertical`), initial fill ratio (0.0–1.0), mode |
+| Progress | orientation (`horizontal` / `vertical`), `initial_percent` (Progress %, 0–100) |
 | Geometry | `x`, `y`, `width`, `height` |
 | Rectangle | `corner_radius`, `border_width`, `border_color` |
 | Main Colors | `fg_color` (track), `progress_color` (fill) |

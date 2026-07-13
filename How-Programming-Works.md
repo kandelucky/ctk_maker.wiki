@@ -1,157 +1,167 @@
 # How Programming Works in CTkMaker
 
-> CTkMaker splits a CustomTkinter app into two layers — a **visual layer** you design on the canvas, and a **behavior layer** you write in plain Python. This page is the single map of how the two connect.
+> CTkMaker splits a CustomTkinter app into two layers — a **visual layer** you design on the canvas, and a **behavior layer** you write as your own Python scripts. This page is the single map of how the two connect.
 
 ## The two-layer model
 
 | Layer | What it is | Where it lives | Who writes it |
 |---|---|---|---|
 | **Visual layer** | Widgets, properties, layout, bindings | `.ctkproj` files inside `assets/pages/` | You — by dragging on the canvas + editing Properties |
-| **Behavior layer** | Methods that run when events fire | `.py` files inside `assets/scripts/<page>/` | You — by hand, in your editor of choice |
+| **Behavior layer** | Scripts that run when events fire | `.py` files in the top-level `scripts/` folder | You — plain Python classes, in your editor of choice |
 
-The two layers are wired together by **widget names**. A widget called `submit_btn` in the builder becomes `self.submit_btn` in the generated code; an event bound to `on_submit` calls `self._behavior.on_submit` at runtime. Rename safely from inside the builder — both sides update together.
+A **script** is a Python class that subclasses `CTkScript`. You **attach** it to an object — a single widget or the whole window — and bind events to its methods. The wiring ("this event → this script method") is stored in the `.ctkproj` file; it is **never written into your script**. CTkMaker never edits your scripts.
 
-## The four ingredients
+## The building blocks
 
-Four building blocks cover every piece of behavior wiring. Pick the right one for the right job.
-
-| Ingredient | Purpose | Scope | Detailed page |
+| Block | Purpose | Scope | Detailed page |
 |---|---|---|---|
-| **Variables** | Shared values that several widgets read or write together (entry text, switch state, accent color). Live two-way for Tk-native bindings, live one-way for cosmetic ones. | Global = whole page · Local = one window | [[Variables]] |
-| **Object References** | Typed pointers that let one handler reach a widget — or another window — by a stable Python name. | Local = a widget inside the form · Global = a Window or Dialog | [[Object References\|Object-References]] |
-| **Event Handlers** | Methods invoked when the user interacts with a widget (click, keypress, value change). The bridge from the visual layer into the behavior layer. | One method on the window's behavior class — or a library function — per bound event | [[Event Handlers\|Event-Handlers]] |
-| **Library Scripts** | Shared helpers across the windows on a page (`helpers.py`, `services/auth.py`). Imported by behavior files; can also be called directly from events when attached. | Page-scoped, one folder per page | [[Scripts Panel\|Scripts-Panel]] |
+| **Variables** | Shared values that several widgets read or write together (entry text, switch state, accent color). | Global = whole page · Local = one window | [[Variables]] |
+| **Scripts (CTkScript)** | The behavior. A class you attach to a widget or the window; its public methods become the things events can call. | Widget-attach = one widget · Window-attach = the whole window | this page |
+| **Events** | The bridge: bind a widget event (click, keypress, value change) to a public method of an attached script. | One method per bound event; multiple events allowed | [[Event Handlers\|Event-Handlers]] |
 
-## When to use which
+## Scope decides what a script sees (strict)
 
-| Goal | Reach for |
-|---|---|
-| Two widgets must show the same value | **Variable** — bind both to the same one |
-| Theme color shared across the page | **Global `color` variable** + bind every relevant `fg_color` / `text_color` |
-| Handler needs to grab a value out of an Entry | **Object Reference** on the Entry; call `self.username_entry.get()` |
-| Click a Button in window A to open dialog B | **Global Object Reference** on dialog B — `self.b_dialog(self.window)` |
-| Reusable validator / API client | **Library script** + `from . import helpers` in the behavior file |
-| Make a Button call a library function directly without writing a stub | **Library function as event target** — pick it from the event picker's *Library* tab (the script must be attached to the window first) |
+You choose what to attach a script to, and that alone decides what it can reach:
 
-## A worked Login example
+- Attach to a **widget** → the script knows **only that widget**, as `self.widget`. It has no `self.window` at all. Self-contained and reusable on any widget of that kind.
+- Attach to the **window** → the script knows the **window**, as `self.window`, and reaches every widget on it by builder name (`self.window.submit_btn`). Use this for logic that coordinates several widgets (form logic).
 
-The four ingredients in one window. The visual layer holds two Entries (`username_entry`, `password_entry`), one Button (`submit_btn`), one Label (`status_label`), one Switch (`remember_switch`), and a Toplevel dialog (`ForgotPasswordDialog`).
+There is no "knows-window" toggle — the attach point is the only switch.
 
-The behavior file at `assets/scripts/login/login.py`:
+## Lifecycle
+
+Override only what you need; the defaults do nothing:
+
+- `on_start(self)` — runs once after the object is built and its widgets exist. Initial state, focus, populating fields.
+- `on_close(self)` — runs when the window closes, for any attached script. A cleanup notification (stop timers, save state); the window closes regardless.
+
+## Script Variables — exposed fields
+
+A script can expose settings to the builder. Declare a class-level `tk.Variable` annotation with **no value**:
 
 ```python
 from __future__ import annotations
-from typing import Generic, TypeVar, TYPE_CHECKING
 
-from . import helpers                      # Library script
+import tkinter as tk
 
-if TYPE_CHECKING:
-    import customtkinter as ctk
-    import tkinter as tk
+from ctkmaker import CTkScript
 
-T = TypeVar("T")
-class ref(Generic[T]): ...
 
-class LoginPage:
-    # Object References (declared in the Properties panel; annotations stay in sync)
-    username_entry: ref["CTkEntry"] = ref()
-    password_entry: ref["CTkEntry"] = ref()
-    status_label:   ref["CTkLabel"] = ref()
-    forgot_dialog:  ref["ForgotPasswordDialog"] = ref()  # global ref
-
-    def setup(self, window: "ctk.CTk | ctk.CTkToplevel") -> None:
-        self.window = window                # gives access to variables on the host class
-
-    # Event Handler — bound to submit_btn.command
-    def on_submit(self) -> None:
-        u = self.username_entry.get()
-        if not helpers.validate_email(u):   # Library function call
-            self.status_label.configure(text="Invalid email")
-            return
-        # Variable read — var_remember is a local bool variable bound to remember_switch
-        if self.window.var_remember.get():
-            helpers.save_credentials(u, self.password_entry.get())
-        self.window.var_signed_in.set(True) # Variable write — propagates everywhere bound
-
-    # Event Handler — bound to "Forgot password?" link's <Button-1>
-    def on_forgot_click(self, event: "tk.Event | None" = None) -> None:
-        self.forgot_dialog(self.window)     # instantiate the dialog via global ref
+class Counter(CTkScript):
+    score: tk.IntVar       # exposed field
+    title: tk.StringVar    # another one
 ```
 
-The scaffold generates the typed signatures, `from __future__ import annotations`, and the `TYPE_CHECKING` block for you — those lines are not hand-written either.
+Every object the script is attached to gets its own **`Counter (Script)`** group in the Properties panel listing those fields. Per field you either:
 
-Notice each ingredient pulling its weight:
+- **type an inline value** (text box, checkbox, or color swatch by type) — a fresh `tk.Variable` just for this object, or
+- **🔗 link a project variable** — the picker is type-filtered (globals + this window's locals); linking means the *shared* variable, so widgets bound to it and the script stay in sync. A `str` field also accepts `color` variables.
 
-| Line | Ingredient at work |
+The choice is saved in the `.ctkproj` — never written into your script. At runtime every field is already a live `tk.Variable` before `on_start` runs, so your code can `get()`, `set()`, or `trace_add` it right away; a field you leave unset simply gets its type's default (`tk.IntVar()` → `0`).
+
+## A worked Login example
+
+The visual layer holds two Entries (`username`, `password`), a Button (`submit_btn`), a Label (`status`), and a Switch bound to a local bool variable `var_remember`.
+
+One script, attached to the **window** (so it can reach every widget):
+
+```python
+# scripts/login_form.py
+from ctkmaker import CTkScript
+
+
+class LoginForm(CTkScript):
+    def on_start(self):
+        self.window.status.configure(text="")     # clear the status line
+
+    def submit(self):                              # bound to submit_btn's click
+        email = self.window.username.get()
+        if "@" not in email:
+            self.window.status.configure(text="Invalid email")
+            return
+        if self.window.var_remember.get():         # variable read
+            self.window.var_signed_in.set(True)     # variable write — fans out
+```
+
+In the builder: select the window → **Properties → Scripts → Add Script** → attach `LoginForm`. Then select `submit_btn` → **Events → On click → +** → pick `LoginForm` (window) → `submit`. Done — no stub written, no parameters, no glue.
+
+A second script, attached to a **widget**, shows the strict scope — it never touches the window:
+
+```python
+# scripts/click_counter.py
+from ctkmaker import CTkScript
+
+
+class ClickCounter(CTkScript):
+    def on_start(self):
+        self.count = 0
+
+    def bump(self):                                # bound to this button's click
+        self.count += 1
+        self.widget.configure(text=f"Clicked {self.count}")
+```
+
+| Line | What's at work |
 |---|---|
-| `self.username_entry.get()` | Local Object Reference |
-| `helpers.validate_email(...)` | Library Script (imported) |
-| `self.window.var_remember.get()` | Local Variable (read) |
-| `self.window.var_signed_in.set(True)` | Local Variable (write — fans out to every bound widget) |
-| `self.forgot_dialog(self.window)` | Global Object Reference (Dialog target) |
-| `on_submit` itself | Event Handler |
+| `self.window.username.get()` | Window-scope access to a widget by name |
+| `self.window.var_remember.get()` | Variable read |
+| `self.window.var_signed_in.set(True)` | Variable write (fans out to every bound widget) |
+| `self.widget.configure(...)` | Widget-scope access (the counter knows only its button) |
+| `submit` / `bump` | Methods bound to events |
 
-You did not write the wiring code (`__init__`, `_build_ui`, the `command=` kwarg, the import statement, the `setup(self, window)` call). The exporter does that — see [[Exporting Code|Exporting-Code]].
+You wrote only the classes. The `command=` kwarg, the imports, the instantiation, the scope injection — the exporter does all of that.
 
 ## How export ties it together
 
 What CTkMaker emits when you export the page:
 
 ```python
-from assets.scripts.login.login import LoginPage   # behavior file
-from assets.scripts.login import helpers           # auto-emitted when a Library function is bound
+from scripts.login_form import LoginForm     # one import per attached class
+
 
 class MainWindow(ctk.CTk):
     def __init__(self):
         super().__init__()
-        # Variables — both globals and locals declared on the main class
         self.var_remember = tk.BooleanVar(value=False)
         self.var_signed_in = tk.BooleanVar(value=False)
 
-        self._behavior = LoginPage()
+        self._script_0 = LoginForm()           # one instance per attached script
         self._build_ui()
-
-        # Object References wired AFTER _build_ui:
-        self._behavior.username_entry = self.username_entry
-        self._behavior.password_entry = self.password_entry
-        self._behavior.status_label   = self.status_label
-        self._behavior.forgot_dialog  = ForgotPasswordDialog
-
-        self._behavior.setup(self)
+        self._script_0.window = self            # window-attach → self.window
+        self._script_0.on_start()
+        self.protocol(
+            "WM_DELETE_WINDOW",
+            lambda: (self._script_0.on_close(), self.destroy()),
+        )
 
     def _build_ui(self):
-        # Event Handlers become command= and bind() calls:
         self.submit_btn = ctk.CTkButton(
             self, text="Sign In",
-            command=self._behavior.on_submit,
+            command=self._script_0.submit,      # the event binding
         )
-        # Variable bindings become textvariable= / variable= kwargs (Tier A)
-        # plus _bind_var_to_*(...) helpers for cosmetic ones (Tier B / C).
         ...
 ```
 
-The behavior file imports cleanly. There is no glue code on your side. Everything you set up visually surfaces in the generated `.py` exactly where you'd expect a hand-written app to put it.
+A **widget-attached** script gets `self._script_N.widget = self.<widget>` injected instead, and is called as `command=self._script_N.bump`.
 
-## IDE-friendly scaffold
+**The export is self-contained.** The `CTkScript` base is inlined as a `ctkmaker.py` file next to the window, and your `scripts/` folder is copied alongside it — so `from ctkmaker import CTkScript` and `from scripts... import ...` resolve with no `pip install` of CTkMaker. The exported app is a plain CustomTkinter app you can run, read, and debug like any hand-written one.
 
-New projects ship with three files at the project root:
+## Editing with autocomplete
 
-| File | Why |
-|---|---|
-| `requirements.txt` | Pins `customtkinter` so a fresh `.venv` + `pip install -r` reproduces the runtime. |
-| `pyrightconfig.json` | Points `extraPaths` at the live `customtkinter` install so Pyright / Pylance resolve `ctk.CTk` and `tk.Event` annotations in your behavior files the moment you open them — no `.venv` setup required for type checking alone. |
-| `.gitignore` | Common Python ignores (`__pycache__/`, `.venv/`, …). |
+Press **Edit** next to an attached script (Properties → Scripts) and CTkMaker opens it in your editor with the **project folder as the workspace** — no manual "Open Folder…" needed. The project root is pre-scaffolded so everything resolves out of the box:
 
-Existing projects created before v1.41.4 get the same three files auto-written on first open — idempotent, so any customisations you've added are preserved.
+- `ctkmaker.py` — the same `CTkScript` base the exporter ships, so `from ctkmaker import CTkScript` resolves while you edit, not only after export.
+- `pyrightconfig.json` — points Pylance / Pyright at the project, so imports and types check cleanly.
 
-The point: the moment you open a behavior file in VS Code, Pylance shows green annotations for the typed signatures in the scaffold. Your hand-written logic sits inside a file the IDE already understands.
+Inside a script, `self.widget` and `self.window` are typed as CustomTkinter classes — your editor autocompletes `self.window.title(...)`, `self.widget.configure(...)`, and every other CTk method as you type. (The strict scope still applies at runtime: a widget-attached script has no `self.window`, whatever the editor suggests.)
 
 ## Where to go next
 
 | If you want to… | Read |
 |---|---|
-| Learn each ingredient in depth | [[Variables]] · [[Object References\|Object-References]] · [[Event Handlers\|Event-Handlers]] · [[Scripts Panel\|Scripts-Panel]] |
-| See the full property schema for the widgets you're using | [[Widgets]] |
+| Share values across widgets | [[Variables]] |
+| See every event a widget exposes | [[Event Handlers\|Event-Handlers]] |
+| See the full property schema for your widgets | [[Widgets]] |
 | Understand what the exporter writes | [[Exporting Code\|Exporting-Code]] |
 | Run the project as you build | [[Preview]] |
 

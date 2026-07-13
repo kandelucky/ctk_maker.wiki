@@ -12,9 +12,7 @@
 **🧠 [[How Programming Works|How-Programming-Works]]**
 
 - [[Variables]]
-- [[Object References|Object-References]]
 - [[Event Handlers|Event-Handlers]]
-- [[Scripts Panel|Scripts-Panel]]
 
 **📦 [[Components]]**
 

@@ -1,88 +1,94 @@
 # Event Handlers
 
-> Bind widget events (click, change, key press…) to Python methods. Each window owns its own behavior file; CTkMaker writes the stub, you write the body.
+> Bind widget events (click, change, key press…) to public methods on your own `CTkScript` classes. The binding lives in the `.ctkproj` — CTkMaker never writes or edits your Python files.
 
 <!-- TODO screenshot: ![Event Handlers](images/event-handlers/01-main.png) -->
 
-## Behavior file per window
+## The model
 
-Every window keeps its handlers in its own Python file:
+Behavior comes from **scripts** — plain Python classes in the top-level `<project>/scripts/` folder that subclass `CTkScript`. You attach a script to a widget or to the window (Properties panel → **Scripts** group), then point events at its public methods — Unity `OnClick` style. See [[How Programming Works|How-Programming-Works]] for the full model.
 
+```python
+# scripts/counter.py
+from ctkmaker import CTkScript
+
+class Counter(CTkScript):
+    def on_start(self):          # runs once after the object is built
+        self.n = 0
+
+    def increment(self):         # bind a button's command to this
+        self.n += 1
+        self.widget.configure(text=str(self.n))
 ```
-<project>/assets/scripts/<page>/<window>.py
-```
 
-Inside is one class — `<WindowSlug>Page` — with a `setup(self, window)` method and one method per bound handler. The exporter imports this class and wires it into the generated UI automatically.
+Handler methods take **no forced parameters** — no `window` arg, no positional Tk `event` arg. Read state through the script's context instead: `self.widget` (widget-attached) or `self.window` (window-attached). Even value-passing commands (Slider, ComboBox…) call your method with no argument — read the current value from the widget or a bound [[variable|Variables]].
 
-The file is created lazily on the first handler attach (or eagerly when a new window is added).
+## Two event styles
 
-> Need shared helpers across the windows on a page? Add a [[library script|Scripts-Panel]] (`helpers.py`, `api.py`, sub-packages) alongside the behavior files and import it via `from . import helpers`.
+| Style | Wire-up | Used by |
+|---|---|---|
+| `command` | Constructor kwarg (`command=…`) | Button, Switch, CheckBox, RadioButton, Slider, ComboBox, OptionMenu, SegmentedButton |
+| `bind:<sequence>` | `widget.bind(seq, fn, add="+")` after construction | Entry / Textbox `<Return>`, `<KeyRelease>`, `<FocusOut>`; Label mouse / key events |
 
 ## Bind a handler
 
-Two paths — both end up at the same place.
+Prerequisite: a script attached to the widget or its window — Properties panel → **Scripts** group. The `+` on the **Add Script** row picks an existing class from `scripts/` or **✚ New script…** generates a skeleton file and opens it in your editor. Attaching decides scope: a widget script knows `self.widget`, a window script knows `self.window`.
+
+Two paths to the same binding:
 
 **Canvas right-click → Add handler ▸**
-Cascade lists every event the widget supports (`command`, `<Return>`, `<FocusOut>`, …). Pick one → CTkMaker adds an empty target row that you fill in from the Properties panel.
+Cascade lists the widget's events; each opens a **Scripts** submenu — pick an attached script, then a method. One shot: the binding commits immediately.
 
 **Properties panel → Events group**
-The Events group lands at the end of the widget's schema. Each event has its own outer `[+]` button that adds an **Add target** placeholder row. Hover any event header to see a one-line description of when it fires plus any caveat.
+Each event header has an outer `[+]` that adds an **Add target…** placeholder row; pick the target there, then the function. Hover any event header for a one-line description of when it fires plus any caveat.
 
-## Unity-style row layout
+## Unity-style action rows
 
-Each handler renders as a parent row with two indented children:
+Each bound action renders as one row under its event — target on the left, function on the right, parameter rows as children when the function carries args:
 
 ```
-▾  Page Script · on_submit                      [×]
-   ├─ Function   on_submit                  [pick]
-   └─ event      (positional Tk arg)
+▾ command                                        [+]
+   ✕ [ Counter ] ▾        [ increment ] ▾
 ```
 
-- **Parent row** — shows the **target prefix** (`Page Script`, `Object Reference`, `Library`) and the resolved method or function name. `[×]` unbinds (no file mutation).
-- **Function row** — `[pick]` opens a method-picker filtered to **public + signature-compatible** methods only. Private (`_`-prefixed) and async functions are hidden; `command` events list zero-arg methods, `bind` events list methods that accept one positional argument.
-- **Parameter rows** — appear when the target is a Library function with extra positional args. Tab / Enter commits an inline-edited value.
+- **Target box** — the attached `CTkScript` class. Its `▾` re-picks from the scripts attached to this widget and its window (`(this widget)` / `(window)` labels); changing the target resets the function.
+- **Function box** — the chosen method. Its `▾` lists the class's public methods (lifecycle hooks `on_start` / `on_close` excluded). Reads `Pick function…` until you choose.
+- **Parameter rows** — inline-edited values; Tab / Enter commits.
+- **✕** — two-stage delete: first click clears the binding back to an `Add target…` placeholder; a second ✕ removes the row.
 
-The inner `[+]` on the parent row opens the **flat target picker** — see *Target types* below.
+| Action | How |
+|---|---|
+| Add action | Outer `[+]` on the event header, or right-click the header |
+| Pick target | `▾` on the target box → scripts attached to this widget / window |
+| Pick function | `▾` on the function box → public methods of the target class |
+| Open in editor | Double-click the target or function box, or right-click → **Edit** |
+| Reorder | Right-click the row → **Move up / Move down** |
+| Delete | `✕` (two-stage), or right-click → **Delete action** |
 
-## Target types
+All of this edits only the `.ctkproj`. Unbinding never mutates your `.py` — the method stays in your script.
 
-The flat target picker lists three categories in one menu:
+### Unresolved bindings
 
-| Target | What it calls | Export shape |
-|---|---|---|
-| **Page Script** | A method on the window's own behavior class (the `.py` next to the window). The default — pick a method or type a new name to generate a stub. | `command=self._behavior.on_submit` |
-| **Object Reference** | A method on a widget reached through a local [[Object References\|Object-References]] slot. Useful for "click button A → focus entry B" without writing a wrapper method. | `command=lambda: self._behavior.username_entry.focus_set()` |
-| **Library function** | A top-level function in a [[library script\|Scripts-Panel]] **attached** to the window (Properties panel → Attached Scripts group, or Scripts panel attached-column DnD). Picker only lists modules attached to *this* window. | `command=lambda: helpers.save_log()` with a matching `from . import helpers` auto-emitted at the top of the file |
-
-Path-as-identity rule — when you rename a library `.py` or move it between folders, every event binding pointing at it invalidates the same way as a renamed method. Re-pick the target after the move.
+Detach a script (or rename its class / method in the file) and any binding still pointing at it turns **red** in the Events group. Unresolved bindings are dropped silently at export — re-pick the target or function to fix them.
 
 ## Default vs Advanced
 
-Widgets with many bind events (CTkLabel for example) split their event list:
+Widgets with many bind events (CTkLabel has 16) split their event list:
 
-- **Default** — the small set of events you usually want (click, hover, value change).
-- **Advanced** — collapsible sub-group for rare events, high-frequency events, or events with a precondition. CTkMaker tags these with a warning so you don't bind them by accident:
+- **Default** — the small set you usually want: `<Button-1>`, `<Double-Button-1>`, `<Enter>`, `<Leave>`, `<MouseWheel>`.
+- **Advanced** — collapsible sub-group for rare events, high-frequency events, or events with a precondition:
     - `<Motion>`, `<Configure>` — fire at 60+ Hz; keep the handler cheap.
     - `<FocusIn>`, `<FocusOut>`, `<KeyPress>`, `<KeyRelease>` — require `takefocus=True` on the widget; nothing fires otherwise.
 
 The same partition shows up in the canvas right-click cascade as a nested **Advanced ▸** submenu.
 
-| Action | How |
-|---|---|
-| Add target row | Outer `[+]` on event header, or right-click → **Add action** |
-| Pick target | Inner `[+]` on the parent row → flat target picker (Page Script / Object Reference / Library) |
-| Pick function | `[pick]` button on the Function row → method picker filtered by visibility + signature |
-| Open in editor | Double-click parent row, `F7`, or right-click → **Open in editor** (Page Script + Library only) |
-| Reorder | Right-click parent row → **Move up / Move down** |
-| Unbind | `[×]` on parent row, or right-click → **Unbind**. No file mutation — the method stays in the `.py`. |
-
 ## Multiple actions per event
 
-One event can run several methods in order. The exporter chains them as a `lambda: (m1(), m2(), m3())` for `command=` events, or as separate `bind(seq, fn, add="+")` calls for bind-style events. Reordering rows in the Events group changes the call order.
+One event can run several methods in order. The exporter chains them as `lambda: (m1(), m2(), m3())` for `command=` events, or as separate `bind(seq, fn, add="+")` calls for bind-style events. Right-click → Move up / Move down changes the call order.
 
 ## Editor
 
-`F7` (or any "Open in editor" entry) launches your editor at the right line.
+**Edit [file.py]** on a Scripts-group row (or double-click / right-click → **Edit** on an action row) opens the script in your editor.
 
 Configure in **Settings → Editor**:
 
@@ -96,31 +102,33 @@ Configure in **Settings → Editor**:
 
 ## Object Tree marker
 
-A widget with at least one bound handler shows a **▶** glyph after its name in the Object Tree.
-
-## Window rename / delete
-
-- **Rename a window** — the `.py` file and class header are renamed in lockstep. Comments and bodies stay intact.
-- **Delete a window** — a dialog surfaces widget / variable / script-line counts and offers two paths for the `.py`:
-  - **Delete** → routes the file to the OS recycle bin
-  - **Save copy** → moves it to `<project>/assets/scripts_archive/<page>/`
-
-Action delete works the same: a confirmation dialog (Cancel / Open in editor / Delete) before the method is removed from the file. Blank lines and comments around the method are preserved.
+A widget with at least one bound handler shows a **▶** glyph after its name in the [[Object Tree]].
 
 ## Preview & export
 
-`Ctrl+R` (Preview) runs the project in a separate console window so any `print()` from your handler stays visible alongside the UI.
+`Ctrl+R` (or `F5`) previews the project; `print()` output from your handlers lands in **View → Console**.
 
-On export, every window with handlers gets:
+On export, every attached script becomes an instance on the window class — instantiated before the UI builds, scope-injected after, then started:
 
 ```python
-from assets.scripts.<page>.<window> import <Class>Page
-…
-self._behavior = <Class>Page()
-self._behavior.setup(self)
+from scripts.counter import Counter
+
+class MainWindow(ctk.CTk):
+    def __init__(self):
+        super().__init__()
+        self._script_0 = Counter()
+        self._build_ui()
+        self._script_0.widget = self.counter_label   # scope injection
+        self._script_0.on_start()
+
+    def _build_ui(self):
+        self.button_add = ctk.CTkButton(
+            self, text="+1",
+            command=self._script_0.increment,
+        )
 ```
 
-…and each event becomes a `command=self._behavior.method_name` (or a `bind(...)` call after `__init__`).
+Bind-style events wire after construction as `widget.bind("<Return>", lambda e: self._script_0.method(), add="+")`. Window scripts get `self._script_N.window = self` instead, and their `on_close` runs when the window closes. The export is self-contained: the `CTkScript` base ships as a `ctkmaker.py` sidecar and your `scripts/` folder is copied next to the generated `.py` — no CTkMaker install needed.
 
 ---
-**See also** — [[Properties Panel]] · [[Variables]] · [[Scripts Panel|Scripts-Panel]] · [[Settings]] · [[Exporting Code]]
+**See also** — [[How Programming Works|How-Programming-Works]] · [[Properties Panel]] · [[Variables]] · [[Settings]] · [[Exporting Code]]

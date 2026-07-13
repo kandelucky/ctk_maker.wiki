@@ -11,14 +11,14 @@
 | Workspace | Grid style, color picker swatch, spacing px |
 | Preview | Toggle preview window chrome and console — see below |
 | Defaults | Default save location, default form width / height |
-| Editor | Editor command for [[Event Handlers\|behavior files]] — Auto / VS Code / Notepad++ / IDLE / Custom |
+| Editor | Editor command for opening your CTkScript files — Auto / VS Code / Notepad++ / IDLE / Custom |
 | Autosave | Interval (minutes), enable/disable, autosave folder |
 | Notifications | Reset dismissed warnings |
 | Appearance | Theme dropdown — Light / Dark / System *(planned)* |
 
 ## Editor tab
 
-Picks which editor opens when you double-click a handler, hit `F7`, or follow any *Open in editor* entry.
+Picks which editor opens your [[How Programming Works|CTkScript]] files — the **Edit** button in the Properties panel's Scripts group, double-clicking a handler row, or any *Open in editor* entry.
 
 | Preset | Behavior |
 |---|---|

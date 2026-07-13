@@ -18,7 +18,7 @@ Autosave writes a `.autosave` file at the configured interval (see [[Settings]] 
 
 ## File format
 
-A CTkMaker project is a **folder**, not a single file. The folder is self-contained — pages, assets, behavior scripts, components, backups and autosaves all live inside, so moving or copying it preserves the whole project.
+A CTkMaker project is a **folder**, not a single file. The folder is self-contained — pages, assets, scripts, components, backups and autosaves all live inside, so moving or copying it preserves the whole project.
 
 ```
 MyProject/
@@ -27,7 +27,9 @@ MyProject/
 │   ├── pages/*.ctkproj     ← one .ctkproj per page
 │   ├── images/             ← image assets
 │   ├── fonts/              ← bundled fonts
-│   └── scripts/<page>/     ← per-window behavior files (.py)
+│   ├── icons/              ← icon assets
+│   └── components/<slug>/  ← assets bundled by inserted components
+├── scripts/                ← your CTkScript files (.py)
 ├── components/             ← saved components (.ctkcomp)
 ├── .backups/               ← rolling page backups
 └── .autosave/              ← page autosaves
@@ -38,4 +40,4 @@ MyProject/
 **Legacy single-file projects** — pre-multi-page `.ctkproj` files still load. CTkMaker offers a one-shot conversion to the folder layout on first open.
 
 ---
-**See also** — [[Windows and Dialogs|Windows-and-Dialogs]] · [[Exporting Code]]
+**See also** — [[Windows and Dialogs|Windows-and-Dialogs]] · [[How Programming Works|How-Programming-Works]] · [[Exporting Code]]

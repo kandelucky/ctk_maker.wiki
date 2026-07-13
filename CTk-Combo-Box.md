@@ -18,8 +18,8 @@ Groups appear in the panel in **Content → Layout → Visual → Behavior** ord
 | Rectangle | `corner_radius`, `border_width` |
 | Main Colors | `fg_color`, `button_color`, `button_hover_color` |
 | Dropdown Colors | `dropdown_fg_color`, `dropdown_hover_color`, `dropdown_text_color` |
-| Dropdown Layout | popup geometry, `dropdown_font`, border |
-| Button Interaction | `state`, hover effect |
+| Dropdown Layout | `dropdown_offset`, `dropdown_button_align`, `dropdown_max_visible`, `dropdown_corner_radius`, dropdown border |
+| Button Interaction | `button_enabled`, hover effect |
 
 > Exact set comes from the descriptor in `app/widgets/ctk_combo_box.py`.
 

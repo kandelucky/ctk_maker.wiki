@@ -11,12 +11,12 @@ Groups appear in the panel in **Content → Layout → Visual** order.
 | Group | Properties |
 |---|---|
 | Progress | `initial_percent` (0–100) |
-| Text | `show_text`, `text_format`, `text_color`, `font_size`, `font_bold` |
+| Text | `show_text`, `suffix`, `text_color`, `font_family`, `font_size`, `font_bold` |
 | Geometry | `x`, `y`, `width`, `height` |
 | Ring | `thickness` |
 | Main Colors | `fg_color` (track), `progress_color` (fill) |
 
-The `text_format` string supports `{percent}` as a placeholder — e.g. `{percent}%` or `Loading {percent}…`.
+`suffix` (labelled **Unit**, default `%`) is appended after the number in the centered readout — e.g. `%` renders `75%`.
 
 ## Live updates
 

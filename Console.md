@@ -20,9 +20,9 @@ Both forms share one buffer — open one mid-run and it replays everything captu
 | Preview subprocess | `print()`, `logging.*`, tracebacks | Requires [[Settings]] → Preview console mode = **In-app** |
 | Editor (CTkMaker itself) | `logging.*` at any level | Auto-installed handler on the root logger |
 | Editor | Uncaught Tk callback exceptions + `log_error()` | Same path as `logging.*` |
-| Editor `print()` | **Not captured** | Use `logging.info(...)` instead — see [[Event Handlers]] |
+| Editor `print()` | **Not captured** | Use `logging.info(...)` instead |
 
-The preview's `logging` is pre-configured by the in-app runner — every level flows out as `LEVEL | logger.name | message`. You don't need `logging.basicConfig()` in your behavior file.
+The preview's `logging` is pre-configured by the in-app runner — every level flows out as `LEVEL | logger.name | message`. You don't need `logging.basicConfig()` in your scripts.
 
 ## Toolbar (left → right)
 
@@ -96,9 +96,9 @@ The full text stays in the buffer for future expand support.
 
 A chatty preview cannot push an editor warning out of the buffer.
 
-## Debugging your behavior code
+## Debugging your scripts
 
-Several ways to surface what your code is doing, from least to most structured. Put any of these inside your [[Event Handlers|behavior file]] and run **Preview** — output lands in the Console.
+Several ways to surface what your code is doing, from least to most structured. Put any of these inside a script method (see [[How Programming Works|How-Programming-Works]]) and run **Preview** — output lands in the Console.
 
 ### 1. Quick print *(preview only)*
 
@@ -173,10 +173,10 @@ Lines render as `INFO | game.physics | …` — search the Console (`Ctrl+F`) by
 
 ## Common gotchas
 
-- **`print()` in CTkMaker app code doesn't show.** Only preview-process `print()` is captured. Use `logging.info(...)` for editor-side debug output — see [[Event Handlers]].
+- **`print()` in CTkMaker app code doesn't show.** Only preview-process `print()` is captured. Use `logging.info(...)` for editor-side debug output.
 - **Counter shows N, but no lines visible.** A filter is hiding the level. Check the Info / Warn / Error / Debug boxes.
 - **Third-party noise (PIL, urllib3, matplotlib, asyncio)** is muted to `WARNING` by default. Re-enable per logger with `logging.getLogger("PIL").setLevel(logging.DEBUG)` if you need to debug image decoding.
 - **Preview output goes elsewhere.** [[Settings]] → Preview console mode picks between **In-app** (capture here), **Windows console** (separate `cmd` window), and **Off** (discarded).
 
 ---
-**See also** — [[Preview]] · [[Event Handlers|Event-Handlers]] · [[Settings]] · [[Keyboard Shortcuts]]
+**See also** — [[Preview]] · [[How Programming Works|How-Programming-Works]] · [[Settings]] · [[Keyboard Shortcuts]]

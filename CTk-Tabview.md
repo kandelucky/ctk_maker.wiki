@@ -12,14 +12,14 @@ Groups appear in the panel in **Content → Layout → Visual → Behavior** ord
 
 | Group | Properties |
 |---|---|
-| Tabs | tab names (one per line), default tab |
+| Tabs | tab names (one per line), initial tab, `tab_position` (Tab Bar Position), `tab_anchor` (Tab Bar Align) |
 | Text | tab button `font`, `text_color` |
 | Geometry | `x`, `y`, `width`, `height` |
 | Rectangle | `corner_radius`, `border_width`, `border_color` |
 | Main Colors | `fg_color` (frame), `segmented_button_fg_color`, `segmented_button_selected_color` |
-| Button Interaction | `state` |
+| Button Interaction | `button_enabled` |
 
-> Builder note: nesting children into specific tabs is not yet supported — the canvas previews the tab bar + empty tab frames. Hand-wire children inside each `tabview.tab("name")` block after export.
+> Builder note: Tab View is a container — drop widgets straight into a tab on the canvas. Each tab keeps its own children, and the export wires them into the right tab automatically.
 
 > Exact set comes from the descriptor in `app/widgets/ctk_tabview.py`.
 

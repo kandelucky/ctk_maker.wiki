@@ -16,6 +16,9 @@
 | Font | Font picker (project cascade + system fonts) |
 | Image | Project library + Lucide icons |
 | Segment values | Editable list for segmented-button items |
+| Unit | Number + unit-suffix dropdown (e.g. Circular Progress text suffix) |
+
+Rows with a fixed set of text choices (cursor, anchor, justify, …) use the **boxed-value** look: the value sits in its own boxed field with a separate small `▾` button at the right edge — `[ value ] … [ ▾ ]`. The same rhythm repeats in the Scripts, Script-Variables and Events groups below.
 
 ## Groups & subgroups
 
@@ -29,39 +32,48 @@ Hovering a label cell pops a tooltip with the row's purpose and constraints (e.g
 
 When several widgets are selected, only common properties are editable. Mixed values show a placeholder.
 
-## Reset & wiki
+## Widget wiki
 
-Right-click any row for **Reset to default**, cut/copy/paste, min/max. The **?** icon opens this widget's wiki page.
+The **?** icon in the panel header opens the selected widget's wiki page.
 
 ## Variable bindings
 
 Two ways to bind a property to a [[Variables|variable]]:
 
 - **Click the ◇** in a row's left gutter — opens the bind menu directly.
-- **Right-click the row** — context menu with **Bind to variable ▸** (lists existing variables + **Create variable…**), or **Unbind from: \<name\>** if already bound.
+- **Right-click the row** — menu with **Bind to variable ▸** (globals + this window's locals, filtered to compatible types, plus **Create variable…**), or **Unbind from: \<name\>** if already bound.
 
-Bound rows render with **◆** + an orange tint; the **✕** on the right unbinds. The diamond's color reflects scope: **blue = global**, **orange = local** to the current form. Updates propagate live to every widget bound to the same variable.
+Bound rows show the variable's name in the value cell and a filled **◆** whose color reflects scope — **blue = global**, **orange = local** to the current window. The **✕** on the right unbinds. Updates propagate live to every widget bound to the same variable.
+
+## Scripts group
+
+Every object — any widget or the Window itself — carries a **Scripts** group for attaching [[How Programming Works|CTkScript]] classes. Each attached script is one row: its file location under `scripts/`, an **Edit [file.py]** action that opens it in your configured editor, and **✕** to detach. The **Add Script** row's `+` opens a picker of attachable classes from the project's top-level `scripts/` folder, plus **New script…** to create one on the spot.
+
+Where you attach decides scope: a widget script sees `self.widget`, a window script sees `self.window`.
+
+## Script Variables — "(Script)" groups
+
+An attached script that exposes variable fields adds its own **`ClassName (Script)`** group. Each field row takes an inline value (entry / checkbox / color swatch) or binds to a project variable via the **🔗** button — the picker is filtered to matching types (globals + this window's locals). A bound field shows the variable's name in the standard color; a missing variable reads in orange.
 
 ## Events group
 
-When a widget supports [[Event Handlers|event handlers]], an **Events** group lands at the end of the schema. Each event row shows the bound method name + its docstring; the header has `[+]` to add an action and bound rows have `[✕]` to unbind. Widgets with many bind events (e.g. CTkLabel) split the list into a flat default block and a collapsible **Advanced** sub-group for rare / high-frequency / focus-gated events.
+When a widget supports events, an **Events** group lands at the end of the panel. Each event header shows how many actions are bound (`no action` / `(2 actions)`) with a `[+]` to add one. Actions are Unity-style one-line rows — **target first, then function**: the target (an attached CTkScript class) sits boxed on the left, the function (a method of that script) boxed on the right, each with its own `▾` picker. The function box only lights up once a target is picked; parameter rows appear underneath when the chosen function takes arguments.
 
 | Action | How |
 |---|---|
-| Add | `[+]` on event header, or right-click → **Add action** |
-| Open in editor | Double-click row, `F7`, or right-click → **Open in editor** |
+| Add | `[+]` on the event header, then pick a target from the row's picker |
+| Change target / function | `▾` on the respective box |
+| Open in editor | Double-click a box, or right-click it → **Edit** |
 | Reorder | Right-click row → **Move up / Move down** |
-| Unbind | `[✕]` on row, or right-click → **Unbind** |
+| Remove | `✕` on the row (two-stage), or right-click → **Delete action…** |
 
-## Object Reference toggle (per widget)
+Widgets with many bind events (e.g. CTkLabel) split the list into a flat default block and a collapsible **Advanced** sub-group for rare / high-frequency / focus-gated events.
 
-Inner widgets show an **Object Reference** toggle. Flip it on to register the widget as a named local reference — the form's behaviour file can then reach it as `self.<ref_name>`. The name is auto-suggested from the widget's user-facing name (or `<type>_ref` if it isn't a valid identifier); collisions get a `_2` / `_3` suffix. See [[Object References|Object-References]] for the full picture.
+See [[How Programming Works|How-Programming-Works]] for the full scripting model.
 
 ## Local Variables group (Window selected)
 
-Selecting the Window itself surfaces a read-only **Local Variables** group listing every variable scoped to the form. Right-click → **Open Variables window…** jumps straight to that entry.
-
-The same panel also exposes the **Window-Global Reference** toggle (turning the form itself into a project-wide reference) and an **Object References** group listing every local reference declared on the form.
+Selecting the Window itself surfaces a read-only **Local Variables** group listing every variable scoped to the window. Right-click → **Open Variables window…** jumps straight to that entry.
 
 ---
-**See also** — [[Widgets]] · [[Selection]] · [[Variables]] · [[Object References|Object-References]] · [[Event Handlers]]
+**See also** — [[Widgets]] · [[Selection]] · [[Variables]] · [[How Programming Works|How-Programming-Works]]

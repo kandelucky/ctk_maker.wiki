@@ -43,28 +43,13 @@ See also: [[Window Properties|Window-Properties]]
 
 ## Rename a window
 
-When renaming a window:
-
-- the class name updates
-- the behavior file updates  
-    `assets/scripts/<page>/<window>.py`
-
-UI logic and code content remain unchanged.
+Renaming a window updates its name (and the class name in exported code). No script files are touched.
 
 ---
 
 ## Delete a window
 
-Deletion shows a summary of:
-
-- widgets count
-- variables
-- event handlers
-
-You can choose:
-
-- **Delete** → move file to system recycle bin
-- **Archive** → save copy to `assets/scripts_archive/<page>/`
+Deletion shows a summary of the window's widgets and local variables, then asks for confirmation. Files in the project's `scripts/` folder are never touched.
 
 ---
 
@@ -75,14 +60,16 @@ Each window is exported as a separate Python class.
 - Main Window → entry point of the page
 - Dialog Windows → imported when needed
 
-Example import:
+Attached CTkScript classes are imported from the project's top-level `scripts/` folder:
 
 ```
-from assets.scripts.<page>.<window> import <WindowClass>
+from scripts.<module> import <ScriptClass>
 ```
+
+See [[Exporting Code|Exporting-Code]] for the full pipeline.
 
 ---
 
 ## See also
 
-[[Pages]] · [[Window Properties|Window-Properties]] · [[Event Handlers|Event-Handlers]] · [[Exporting Code]]
+[[Pages]] · [[Window Properties|Window-Properties]] · [[How Programming Works|How-Programming-Works]] · [[Exporting Code]]

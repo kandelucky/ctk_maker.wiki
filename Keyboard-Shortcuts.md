@@ -71,24 +71,18 @@
 | Action | Shortcut |
 |---|---|
 | Add Dialog form | `Ctrl+M` |
-| Preview (all forms) | `Ctrl+R` |
+| Preview (all forms) | `Ctrl+R` · `F5` |
 | Preview Active form | `Ctrl+P` |
 
 ## Panels (toggle floating window)
 
 | Action | Shortcut |
 |---|---|
-| Scripts window | `F6` |
 | Object Tree window | `F8` |
 | History window | `F9` |
 | Assets window | `F10` |
-| Data window (variables + object references) | `F11` |
-
-## Behavior file
-
-| Action | Shortcut |
-|---|---|
-| Edit behavior file (active form) | `F7` |
+| Variables window (Data) | `F11` |
+| Console (docked panel) | `F12` |
 
 ## Settings & Help
 

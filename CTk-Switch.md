@@ -16,7 +16,7 @@ Groups appear in the panel in **Content → Layout → Visual → Behavior** ord
 | Geometry | `x`, `y`, `width`, `height` |
 | Toggle | `switch_width`, `switch_height`, `corner_radius`, button length |
 | Main Colors | `fg_color` (off), `progress_color` (on), `button_color`, `button_hover_color` |
-| Button Interaction | `state`, hover effect, initial on, `variable`, `onvalue`, `offvalue` |
+| Button Interaction | `button_enabled`, hover effect, `initially_checked` (initially on) |
 
 > Exact set comes from the descriptor in `app/widgets/ctk_switch.py`.
 
