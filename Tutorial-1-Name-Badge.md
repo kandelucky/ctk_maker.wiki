@@ -361,7 +361,9 @@ Click its bottom `● Live — click to ghost (screenshot mode)` bar. The window
 
 The image shows both states: the ghosted No Code Version on the left (distinguished by its pale look and orange bottom bar) and the live Code Version on the right.
 
-That's the end of the first tutorial. In the second tutorial we'll bring the Code Version window to life — building the same behavior with CTkScript and Events, and as a bonus we'll add effects that only code can do.
+That's the end of the first tutorial. In [[the second tutorial|Tutorial-2-Name-Badge-Code]] we'll bring the Code Version window to life — building the same behavior with CTkScript and Events, and as a bonus we'll add effects that only code can do.
+
+**Next:** [[Tutorial 2 — Name Badge (Code) →|Tutorial-2-Name-Badge-Code]]
 
 ---
 **See also** — [[CTkLabel|CTk-Label]] · [[CTkEntry|CTk-Entry]] · [[CTkSlider|CTk-Slider]] · [[CTkSwitch|CTk-Switch]] · [[Variables]] · [[Components]] · [[Window Properties|Window-Properties]] · [[Exporting Code|Exporting-Code]] · [[Preview]]
