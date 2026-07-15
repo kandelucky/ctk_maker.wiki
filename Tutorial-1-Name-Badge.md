@@ -364,4 +364,4 @@ The image shows both states: the ghosted No Code Version on the left (distinguis
 That's the end of the first tutorial. In the second tutorial we'll bring the Code Version window to life — building the same behavior with CTkScript and Events, and as a bonus we'll add effects that only code can do.
 
 ---
-**See also** — [[Variables]] · [[Components]] · [[Window Properties|Window-Properties]] · [[Exporting Code|Exporting-Code]] · [[Preview]]
+**See also** — [[CTkLabel|CTk-Label]] · [[CTkEntry|CTk-Entry]] · [[CTkSlider|CTk-Slider]] · [[CTkSwitch|CTk-Switch]] · [[Variables]] · [[Components]] · [[Window Properties|Window-Properties]] · [[Exporting Code|Exporting-Code]] · [[Preview]]
