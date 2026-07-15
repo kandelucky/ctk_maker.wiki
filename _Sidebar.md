@@ -5,6 +5,10 @@
 - [[Keyboard Shortcuts]]
 - [[Reporting-Bugs|Reporting Bugs]]
 
+**🎓 Tutorials**
+
+- [[Tutorial 1 — Name Badge|Tutorial-1-Name-Badge]]
+
 **📖 [[User Guide]]**
 
 **🧩 [[Widgets]]**
