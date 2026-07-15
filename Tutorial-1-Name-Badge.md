@@ -15,7 +15,7 @@ Along the way you'll cover: creating a project, the workspace, adding widgets an
 
 ## 1. Creating a new project
 
-![](images/tutorials/name-badge/01-create-new-project.png)
+[![](images/tutorials/name-badge/01-create-new-project.png)](images/tutorials/name-badge/01-create-new-project.png)
 
 Open CTkMaker. You're greeted by the start window: on the left is **Recent** — the list of recently opened projects, and on the right is the **New Project** form.
 
@@ -28,7 +28,7 @@ The project is created with one page (**MainPage**) and one main window on it (*
 
 ## 2. The workspace
 
-![](images/tutorials/name-badge/02-workspace-overview.png)
+[![](images/tutorials/name-badge/02-workspace-overview.png)](images/tutorials/name-badge/02-workspace-overview.png)
 
 Before we build anything, let's get familiar with the builder's main zones (numbers are on the image):
 
@@ -40,7 +40,7 @@ Before we build anything, let's get familiar with the builder's main zones (numb
 
 ## 3. Changing the window size
 
-![](images/tutorials/name-badge/03-window-size.png)
+[![](images/tutorials/name-badge/03-window-size.png)](images/tutorials/name-badge/03-window-size.png)
 
 First let's get to know the canvas's three tools — the buttons in the top-left corner (framed in red on the image):
 
@@ -59,7 +59,7 @@ Here you'll also see the window's other properties: **Behaviour** (Resizable X/Y
 
 ## 4. Adding widgets
 
-![](images/tutorials/name-badge/04-add-widgets.png)
+[![](images/tutorials/name-badge/04-add-widgets.png)](images/tutorials/name-badge/04-add-widgets.png)
 
 There are four ways to add a widget:
 
@@ -80,7 +80,7 @@ First, two words about the **Name** field: this is the widget's identifying name
 
 ### 5.1 Label — preview
 
-![](images/tutorials/name-badge/05-label-properties.png)
+[![](images/tutorials/name-badge/05-label-properties.png)](images/tutorials/name-badge/05-label-properties.png)
 
 | Group | Field | Value |
 |---|---|---|
@@ -93,7 +93,7 @@ The Text group also holds the font parameters — **Font**, **Size**, **Style** 
 
 ### 5.2 Entry — the name input field
 
-![](images/tutorials/name-badge/06-entry-properties.png)
+[![](images/tutorials/name-badge/06-entry-properties.png)](images/tutorials/name-badge/06-entry-properties.png)
 
 | Group | Field | Value |
 |---|---|---|
@@ -107,7 +107,7 @@ The Text group also holds the font parameters — **Font**, **Size**, **Style** 
 
 ### 5.3 Slider — the font size control
 
-![](images/tutorials/name-badge/07-slider-properties.png)
+[![](images/tutorials/name-badge/07-slider-properties.png)](images/tutorials/name-badge/07-slider-properties.png)
 
 | Group | Field | Value |
 |---|---|---|
@@ -123,7 +123,7 @@ The Text group also holds the font parameters — **Font**, **Size**, **Style** 
 
 ### 5.4 Switch — the Bold toggle
 
-![](images/tutorials/name-badge/08-switch-properties.png)
+[![](images/tutorials/name-badge/08-switch-properties.png)](images/tutorials/name-badge/08-switch-properties.png)
 
 | Group | Field | Value |
 |---|---|---|
@@ -133,7 +133,7 @@ The Text group also holds the font parameters — **Font**, **Size**, **Style** 
 
 ## 6. Renaming the window
 
-![](images/tutorials/name-badge/09-rename-window.png)
+[![](images/tutorials/name-badge/09-rename-window.png)](images/tutorials/name-badge/09-rename-window.png)
 
 Since we're building this app in two versions, the windows need clear names.
 
@@ -152,13 +152,13 @@ Now we need a second window with exactly the same design, for the Code Version. 
 
 ### 8.1 Opening the Components panel
 
-![](images/tutorials/name-badge/10-components-panel.png)
+[![](images/tutorials/name-badge/10-components-panel.png)](images/tutorials/name-badge/10-components-panel.png)
 
 At the top of the palette, switch to the **Components** tab. At the top is **Library actions** — the menu for managing the library, and below it is the list of saved components (empty for now).
 
 ### 8.2 A new folder in the library
 
-![](images/tutorials/name-badge/11-library-new-folder.png)
+[![](images/tutorials/name-badge/11-library-new-folder.png)](images/tutorials/name-badge/11-library-new-folder.png)
 
 To keep the library tidy, let's give this tutorial's components their own folder:
 
@@ -167,13 +167,13 @@ To keep the library tidy, let's give this tutorial's components their own folder
 
 ### 8.3 Saving the window as a component
 
-![](images/tutorials/name-badge/12-save-window-as-component.png)
+[![](images/tutorials/name-badge/12-save-window-as-component.png)](images/tutorials/name-badge/12-save-window-as-component.png)
 
 Right-click an empty spot on the window → **Save Window as Component**.
 
 ### 8.4 Name and folder
 
-![](images/tutorials/name-badge/13-component-name-and-folder.png)
+[![](images/tutorials/name-badge/13-component-name-and-folder.png)](images/tutorials/name-badge/13-component-name-and-folder.png)
 
 The **Save as component** dialog opens:
 
@@ -183,19 +183,19 @@ The **Save as component** dialog opens:
 
 ### 8.5 Inserting the component
 
-![](images/tutorials/name-badge/14-insert-component.png)
+[![](images/tutorials/name-badge/14-insert-component.png)](images/tutorials/name-badge/14-insert-component.png)
 
 In the Components panel, inside the `NameBadge` folder, **(Window) Code Version** has appeared — the `(Window)` prefix means this is a whole-window component and not a single widget. Drag it onto an empty spot on the canvas.
 
 A second window, `Code Version`, appears on the canvas — with the same four widgets. This is an **independent copy**: a change in one window is not reflected in the other.
 
-![](images/tutorials/name-badge/15-two-windows.png)
+[![](images/tutorials/name-badge/15-two-windows.png)](images/tutorials/name-badge/15-two-windows.png)
 
 Save the project again (**Ctrl+S**).
 
 ## 9. Setting the second window aside
 
-![](images/tutorials/name-badge/16-minimized-window.png)
+[![](images/tutorials/name-badge/16-minimized-window.png)](images/tutorials/name-badge/16-minimized-window.png)
 
 We'll come back to the Code Version later — for now we'll work on the No Code Version, and it shouldn't be in the way. Collapse it: the ∨ button in the chrome (or right-click → **Minimize Window**) — the window collapses into a small tab on the canvas's bottom bar. Clicking the tab expands it again.
 
@@ -209,7 +209,7 @@ Let's make the first binding: store the Entry's text in a variable.
 
 ### 10.1 The Binding menu
 
-![](images/tutorials/name-badge/17-bind-initial-text.png)
+[![](images/tutorials/name-badge/17-bind-initial-text.png)](images/tutorials/name-badge/17-bind-initial-text.png)
 
 Select `name_entry` on the No Code Version. In Properties, to the left of **Content → Initial Text** there's a small **◇ diamond** — this is the binding button. The same diamond sits next to almost every property — meaning they too can bind a variable.
 
@@ -217,7 +217,7 @@ Click the ◇ next to Initial Text.
 
 ### 10.2 A new local Variable
 
-![](images/tutorials/name-badge/18-create-local-variable.png)
+[![](images/tutorials/name-badge/18-create-local-variable.png)](images/tutorials/name-badge/18-create-local-variable.png)
 
 A menu opens: **Bind to variable** → the list is empty for now (*no variables yet*), and below are two actions — **+ Create new global variable…** and **+ Create new local variable…**
 
@@ -225,7 +225,7 @@ Choose **+ Create new local variable…** — Local because only this window nee
 
 ### 10.3 Name, type, default value
 
-![](images/tutorials/name-badge/19-variable-dialog.png)
+[![](images/tutorials/name-badge/19-variable-dialog.png)](images/tutorials/name-badge/19-variable-dialog.png)
 
 In the **Create local variable + bind** dialog:
 
@@ -236,7 +236,7 @@ In the **Create local variable + bind** dialog:
 
 ### 10.4 The result
 
-![](images/tutorials/name-badge/20-variable-bound.png)
+[![](images/tutorials/name-badge/20-variable-bound.png)](images/tutorials/name-badge/20-variable-bound.png)
 
 In place of the Initial Text value it now says `var_name`, and the diamond has filled in — **◆**. Note the color: the diamond is **carrot orange**, because the variable is **local**; for a global variable it would be **blue**. These colors work the same way throughout the builder — at a glance you can tell what scope of variable is bound.
 
@@ -244,7 +244,7 @@ The Entry's initial text now comes from `var_name`. Since the variable is empty,
 
 ## 11. Binding the Label's text to the same variable
 
-![](images/tutorials/name-badge/21-bind-label-text.png)
+[![](images/tutorials/name-badge/21-bind-label-text.png)](images/tutorials/name-badge/21-bind-label-text.png)
 
 Now the main trick of the No Code version: we bind `preview_label` to the same variable the Entry sits on.
 
@@ -257,7 +257,7 @@ The Label's text disappears from the canvas — this is normal: the text now com
 
 ## 12. Binding the Slider to the font size
 
-![](images/tutorials/name-badge/22-bind-slider-size.png)
+[![](images/tutorials/name-badge/22-bind-slider-size.png)](images/tutorials/name-badge/22-bind-slider-size.png)
 
 Now the size. Again there are two steps: first store the slider's value in a variable, then bind the label's font size to the same one.
 
@@ -268,7 +268,7 @@ Dragging the slider changes `var_size`, and the label's font follows immediately
 
 ## 13. The Switch's state in a variable
 
-![](images/tutorials/name-badge/23-bind-switch-toggle.png)
+[![](images/tutorials/name-badge/23-bind-switch-toggle.png)](images/tutorials/name-badge/23-bind-switch-toggle.png)
 
 Next is the toggle. The switch's on/off state is a separate property:
 
@@ -286,7 +286,7 @@ Now the switch and the label's weight are tied to one variable: turn the switch 
 
 ## 15. The Data window — managing variables
 
-![](images/tutorials/name-badge/24-data-window.png)
+[![](images/tutorials/name-badge/24-data-window.png)](images/tutorials/name-badge/24-data-window.png)
 
 Up to now we've been creating variables from the binding menu. To view and manage them all at once, there's the **Data window**. Two ways to open it:
 
@@ -299,7 +299,7 @@ A window opens with two tabs: the current page's **Global** variables (blue) and
 
 ## 16. Let's run the Preview
 
-![](images/tutorials/name-badge/25-preview-save-copy-png.png)
+[![](images/tutorials/name-badge/25-preview-save-copy-png.png)](images/tutorials/name-badge/25-preview-save-copy-png.png)
 
 Press the green **Play** button on the canvas's top bar (or the shortcut: **F5** / **Ctrl+R**).
 
@@ -313,7 +313,7 @@ The final step — exporting the application as a standalone file.
 
 First **save the project** (Ctrl+S) — saving is required: CTkMaker won't export an unsaved project.
 
-![](images/tutorials/name-badge/26-export-dialog.png)
+[![](images/tutorials/name-badge/26-export-dialog.png)](images/tutorials/name-badge/26-export-dialog.png)
 
 1. Press the **Export** button on the toolbar (yellow arrow on the image).
 2. **Name** and **Save to** — choose as you wish or leave the default: a folder is created inside the project itself, in a special `exports` folder. Below the field, here too, the full path where the `.py` file will land is shown.
@@ -321,7 +321,7 @@ First **save the project** (Ctrl+S) — saving is required: CTkMaker won't expor
 4. Also look at the **After** block — **Show in Explorer** is on, so the folder will open by itself when the export finishes.
 5. Press **Export**.
 
-![](images/tutorials/name-badge/27-export-result.png)
+[![](images/tutorials/name-badge/27-export-result.png)](images/tutorials/name-badge/27-export-result.png)
 
 If everything was set as it is in the tutorial — the export folder opens. Inside there are only **2 files**: a clean, minimal Python script and its launcher file (a Windows Batch File). Both carry the name of the exported window. Double-click the batch file and enjoy your application — in the image it's already running, with exactly the same live behavior you saw in the Preview.
 
@@ -329,7 +329,7 @@ If everything was set as it is in the tutorial — the export folder opens. Insi
 
 ## 18. Bonus — comments on objects
 
-![](images/tutorials/name-badge/28-window-description.png)
+[![](images/tutorials/name-badge/28-window-description.png)](images/tutorials/name-badge/28-window-description.png)
 
 Every object — widget or window — has a **Desc** field: a free-form comment. It lives only in the project and never appears in the running app. With one exception: in the Export dialog, turn on **Include descriptions as comments** — and the descriptions carry over into the exported `.py` file, as a `#` comment above each widget. There are two ways to open it: the ✎ icon in the window's top bar (red arrow) or the **Desc** field in Properties (yellow arrow).
 
@@ -353,7 +353,7 @@ This format is also handy for teaching: a teacher gives an assignment exactly li
 
 ## 19. Ghost mode
 
-![](images/tutorials/name-badge/29-ghost-vs-normal.png)
+[![](images/tutorials/name-badge/29-ghost-vs-normal.png)](images/tutorials/name-badge/29-ghost-vs-normal.png)
 
 One last trick to finish. The No Code Version is ready — on the canvas it now just takes up space and consumes resources. Let's make it a **ghost**:
 
